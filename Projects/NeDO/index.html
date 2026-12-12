@@ -157,7 +157,34 @@
   </div>
 </section>
 
-<section class="section" id="significance"><div class="container is-max-desktop"><h2 class="title is-3 has-text-centered">Significance</h2><div class="columns is-variable is-4"><div class="column"><div style="border-top:5px solid #2468b5;padding:1rem;background:#f3f7fc;height:100%;border-radius:8px"><h3 class="title is-4" style="color:#2468b5">1. Paradigm Shift</h3><p class="subtitle is-5"><strong>Learn to solve physics, rather than predict physics.</strong></p><p>Moving beyond single-shot neural predictors trained on simulation data or guided by physical priors, NeDO learns a reusable neural iterative optimizer that is fully decoupled from physical models through a gradient-based interface. This design delivers high accuracy, strong generalization, and robust handling of complex hard constraints.</p><hr><p><strong>Conventional:</strong> Simulation data / physical priors → Neural predictor → Predicted state</p><hr><p><strong>NeDO:</strong> Physical models → Gradient interface → Neural iterative optimizer → Numerical safeguards → Updated state</p><p>Recompute gradients and repeat until the desired accuracy is reached.</p><p style="color:#2468b5;margin-top:1rem"><strong>Gradients are all you need.</strong></p></div></div><div class="column"><div style="border-top:5px solid #137c63;padding:1rem;background:#f1f8f4;height:100%;border-radius:8px"><h3 class="title is-4" style="color:#137c63">2. Democratization</h3><p class="subtitle is-5"><strong>Bring high-fidelity physical simulation from specialized computing infrastructure to everyone's fingertips.</strong></p><p>With only 110K parameters, just 48 minutes and 47 seconds of training on a single NVIDIA RTX 4090, and real-time simulation with low inference costs, NeDO dramatically lowers the computational barriers to high-fidelity physical simulation.</p><div class="columns is-mobile is-multiline has-text-centered" style="margin-top:1rem"><div class="column is-half"><div style="background:white;padding:.6rem;border-radius:6px"><strong style="font-size:1.6rem;color:#137c63">110K</strong><br>Parameters</div></div><div class="column is-half"><div style="background:white;padding:.6rem;border-radius:6px"><strong style="font-size:1.6rem;color:#137c63">48m 47s</strong><br>Training time</div></div><div class="column is-half"><div style="background:white;padding:.6rem;border-radius:6px"><strong style="font-size:1.6rem;color:#137c63">Zero</strong><br>Simulation training targets</div></div><div class="column is-half"><div style="background:white;padding:.6rem;border-radius:6px"><strong style="font-size:1.6rem;color:#137c63">45K</strong><br>Triangles, faster than real time</div></div></div><p><strong>Hardware:</strong> Chinese GPU testing in progress · NVIDIA · AMD · Apple Silicon · CPU</p><p><strong>Frameworks &amp; backends:</strong> <a href="https://cg.cs.tsinghua.edu.cn/jittor/">Jittor (计图)</a> (team port) · CUDA · Metal · Vulkan · WebGPU · MLX · ONNX</p><p><strong>Applications:</strong> Blender · Three.js · Snapchat AR</p><p><small>Community-reported engine integrations: Unity · Godot 4 · Unreal Engine 5.</small></p></div></div></div></div></section>
+<section class="section" id="significance">
+<div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered">Significance</h2>
+<style>
+#significance .sig-part {margin:2rem 0 3rem}
+#significance .sig-label {font-size:.85rem;letter-spacing:.08em;color:#65717e;font-weight:600;margin-bottom:1.2rem}
+#significance .sig-topic {margin:1.2rem 0;padding:.8rem 1.1rem;border-left:4px solid}
+#significance .sig-blue {border-color:#2468b5;background:#f3f7fc}
+#significance .sig-green {border-color:#137c63;background:#f1f8f4}
+#significance .sig-blue h4 {color:#2468b5}
+#significance .sig-green h4 {color:#137c63}
+#significance .sig-topic h4 {font-size:1.2rem;margin-bottom:.5rem;font-weight:700}
+#significance .sig-statement {font-size:1.2rem;font-weight:600;margin-bottom:.6rem}
+#significance .sig-topic p {margin-bottom:.65rem}
+</style>
+<div class="sig-part">
+<h3 class="sig-label">A / TWO STATEMENTS</h3>
+<div class="sig-topic sig-blue"><h4>01 Paradigm Shift</h4><p class="sig-statement">Learn to solve physics, rather than predict physics.</p></div>
+<div class="sig-topic sig-green"><h4>02 Democratization</h4><p class="sig-statement">Bring high-fidelity physical simulation from specialized computing infrastructure to everyone’s fingertips.</p></div>
+</div>
+<div class="sig-part">
+<h3 class="sig-label">B / TWO STATEMENTS WITH EXPLANATIONS</h3>
+<div class="sig-topic sig-blue"><h4>01 Paradigm Shift</h4><p class="sig-statement">Learn to solve physics, rather than predict physics.</p><p>Moving beyond the prevailing single-shot neural predictors that rely on simulation data or physical priors, NeDO learns a reusable neural iterative optimizer that is fully decoupled from physical models through a gradient-based interface. This design delivers high accuracy, strong generalization, and robust handling of complex hard constraints (e.g., contact).</p><p><strong>Gradients are all you need.</strong></p></div>
+<div class="sig-topic sig-green"><h4>02 Democratization</h4><p class="sig-statement">Bring high-fidelity physical simulation from specialized computing infrastructure to everyone’s fingertips.</p><p>With only 110K parameters, just 48 minutes and 47 seconds of training on a single NVIDIA RTX 4090, and real-time simulation with low inference costs, NeDO dramatically lowers the computational barriers to high-fidelity physical simulation.</p><p>Jittor port completed by the team; community implementations span NVIDIA, AMD, Apple Silicon, CPU, browsers, mobile AR and desktop applications.</p></div>
+<p class="is-size-7">Moore Threads is a visual placeholder pending GPU validation; game-engine integrations are community-reported.</p>
+</div>
+<div class="sig-part" id="visual-story"><h3 class="sig-label">C / VISUAL STORY</h3><p class="is-size-7">Poster image pending upload.</p></div>
+</div></section>
 
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
