@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Neural Deformable Optimizer: a learned iterative solver for penetration-free cloth simulation.">
+  <meta property="og:title" content="Neural Deformable Optimizer"/>
+  <meta property="og:description" content="A learned iterative solver for penetration-free cloth simulation."/>
+  <meta property="og:url" content="https://jjcao.github.io/Projects/NeDO/"/>
+  <meta property="og:image" content="https://ankachan.github.io/Projects/NeDO/static/images/teaser.jpg" />
+  <meta name="twitter:title" content="Neural Deformable Optimizer">
+  <meta name="twitter:description" content="A learned iterative solver for penetration-free cloth simulation.">
+  <meta name="twitter:image" content="https://ankachan.github.io/Projects/NeDO/static/images/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Neural Deformable Optimizer</title>
+  <link rel="icon" type="image/x-icon" href="https://ankachan.github.io/Projects/NeDO/static/images/ico.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://ankachan.github.io/Projects/NeDO/static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://ankachan.github.io/Projects/NeDO/static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://ankachan.github.io/Projects/NeDO/static/css/index.css">
+  <link rel="stylesheet" href="https://ankachan.github.io/Projects/NeDO/static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="https://ankachan.github.io/Projects/NeDO/static/css/bulma-slider.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://ankachan.github.io/Projects/NeDO/static/js/fontawesome.all.min.js"></script>
+  <script src="https://ankachan.github.io/Projects/NeDO/static/js/bulma-carousel.min.js"></script>
+  <script src="https://ankachan.github.io/Projects/NeDO/static/js/bulma-slider.min.js"></script>
+  <script src="https://ankachan.github.io/Projects/NeDO/static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Neural Deformable Optimizer</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Jingyu Zhou<sup>1*</sup>,</span>
+            <span class="author-block">Chenyang Zhou<sup>1*</sup>,</span>
+            <span class="author-block"><a href="https://jjcao.github.io/" target="_blank">Junjie Cao</a><sup>1&dagger;</sup>,</span>
+            <span class="author-block"><a href="https://blog.mmacklin.com/" target="_blank">Miles Macklin</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://ankachan.github.io/" target="_blank">Anka He Chen</a><sup>2&dagger;</sup></span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Dalian University of Technology &nbsp; <sup>2</sup>NVIDIA</span>
+            <span class="eql-cntrb"><small><br><sup>*</sup>Equal contribution &nbsp; <sup>&dagger;</sup>Corresponding authors</small></span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://ankachan.github.io/files/nedo.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/AnkaChan/newton-neural/tree/ankac/nedo-solver" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code (Newton-Neural)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/zhojyu/nedo" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span>
+                  <span>Code (Standalone)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://x.com/AnkaHeChen/status/2129458926328639587" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+                  <span>X</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://ankachan.github.io/nedo-demos/#cloth" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-play"></i></span>
+                  <span>Cloth Demo</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://ankachan.github.io/nedo-demos/#rigid" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-play"></i></span>
+                  <span>Rigid Demo</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="publication-video">
+        <iframe src="https://www.youtube.com/embed/L8yE6wU7ZVw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <h2 class="subtitle has-text-centered" style="margin-top: 1.5rem;">
+        NeDO is trained without supervision on single-layer garments. It generalizes to multi-layer garments and other unseen scenes without retraining, with no penetrations.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item">
+          <video poster="https://ankachan.github.io/Projects/NeDO/static/videos/5-layers-poster.webp" autoplay muted loop playsinline preload="metadata"><source src="https://ankachan.github.io/Projects/NeDO/static/videos/5-layers.mp4" type="video/mp4"></video>
+          <h2 class="subtitle has-text-centered">Five garment layers, trained on one.</h2>
+        </div>
+        <div class="item">
+          <video poster="https://ankachan.github.io/Projects/NeDO/static/videos/franka-poster.webp" autoplay muted loop playsinline preload="metadata"><source src="https://ankachan.github.io/Projects/NeDO/static/videos/franka.mp4" type="video/mp4"></video>
+          <h2 class="subtitle has-text-centered">Robotic manipulation.</h2>
+        </div>
+        <div class="item">
+          <video poster="https://ankachan.github.io/Projects/NeDO/static/videos/ball-cloth-poster.webp" autoplay muted loop playsinline preload="metadata"><source src="https://ankachan.github.io/Projects/NeDO/static/videos/ball-cloth.mp4" type="video/mp4"></video>
+          <h2 class="subtitle has-text-centered">Cloth on a turning sphere.</h2>
+        </div>
+        <div class="item">
+          <video poster="https://ankachan.github.io/Projects/NeDO/static/videos/ball-glass-poster.webp" autoplay muted loop playsinline preload="metadata"><source src="https://ankachan.github.io/Projects/NeDO/static/videos/ball-glass.mp4" type="video/mp4"></video>
+          <h2 class="subtitle has-text-centered">Shattering glass.</h2>
+        </div>
+        <div class="item">
+          <video poster="https://ankachan.github.io/Projects/NeDO/static/videos/rumba-poster.webp" autoplay muted loop playsinline preload="metadata"><source src="https://ankachan.github.io/Projects/NeDO/static/videos/rumba.mp4" type="video/mp4"></video>
+          <h2 class="subtitle has-text-centered">A dancing character in a multi-layer outfit.</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            We introduce Neural Deformable Optimizer (NeDO), a learned iterative solver for cloth simulation. It iteratively minimizes the incremental potential of implicit Euler, so numerical techniques such as penetration truncation can be interleaved with the learned iterations to achieve robust and penetration-free simulation. NeDO is built on a graph neural network that takes the simplest information, the current gradient of the potential and a short history of previous gradients and updates, and outputs the vertex position update of one optimization step.
+          </p>
+          <p>
+            NeDO is trained fully unsupervised, without a teacher solver or simulation data: the incremental potential itself is the training loss. Compared with traditional numerical solvers, NeDO reaches a residual two orders of magnitude lower than VBD and four orders lower than Newton in the same wall-clock time, and runs faster than real-time on a two-layer outfit with 45K triangles on a single commodity GPU. NeDO is also far less sensitive than traditional solvers to high mesh resolution, stiffness ratio, and mass ratio, and is stable under extreme deformation. Unlike learned one-shot simulators, NeDO completes the same sequences with zero intersections.
+          </p>
+          <p>
+            With only around 110K parameters, NeDO is trained on a small amount of single-layer garment data and converges in 48 minutes and 47 seconds on a single NVIDIA RTX 4090. It generalizes to multi-layer garments and diverse unseen scenarios, including new energy formulations, volumetric objects and robotic manipulation tasks, while remaining penetration-free.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="significance"><div class="container is-max-desktop"><h2 class="title is-3 has-text-centered">Significance</h2><div class="columns is-variable is-4"><div class="column"><div style="border-top:5px solid #2468b5;padding:1rem;background:#f3f7fc;height:100%;border-radius:8px"><h3 class="title is-4" style="color:#2468b5">1. Paradigm Shift</h3><p class="subtitle is-5"><strong>Learn to solve physics, rather than predict physics.</strong></p><p>Moving beyond single-shot neural predictors trained on simulation data or guided by physical priors, NeDO learns a reusable neural iterative optimizer that is fully decoupled from physical models through a gradient-based interface. This design delivers high accuracy, strong generalization, and robust handling of complex hard constraints.</p><hr><p><strong>Conventional:</strong> Simulation data / physical priors → Neural predictor → Predicted state</p><hr><p><strong>NeDO:</strong> Physical models → Gradient interface → Neural iterative optimizer → Numerical safeguards → Updated state</p><p>Recompute gradients and repeat until the desired accuracy is reached.</p><p style="color:#2468b5;margin-top:1rem"><strong>Gradients are all you need.</strong></p></div></div><div class="column"><div style="border-top:5px solid #137c63;padding:1rem;background:#f1f8f4;height:100%;border-radius:8px"><h3 class="title is-4" style="color:#137c63">2. Democratization</h3><p class="subtitle is-5"><strong>Bring high-fidelity physical simulation from specialized computing infrastructure to everyone's fingertips.</strong></p><p>With only 110K parameters, just 48 minutes and 47 seconds of training on a single NVIDIA RTX 4090, and real-time simulation with low inference costs, NeDO dramatically lowers the computational barriers to high-fidelity physical simulation.</p><div class="columns is-mobile is-multiline has-text-centered" style="margin-top:1rem"><div class="column is-half"><div style="background:white;padding:.6rem;border-radius:6px"><strong style="font-size:1.6rem;color:#137c63">110K</strong><br>Parameters</div></div><div class="column is-half"><div style="background:white;padding:.6rem;border-radius:6px"><strong style="font-size:1.6rem;color:#137c63">48m 47s</strong><br>Training time</div></div><div class="column is-half"><div style="background:white;padding:.6rem;border-radius:6px"><strong style="font-size:1.6rem;color:#137c63">Zero</strong><br>Simulation training targets</div></div><div class="column is-half"><div style="background:white;padding:.6rem;border-radius:6px"><strong style="font-size:1.6rem;color:#137c63">45K</strong><br>Triangles, faster than real time</div></div></div><p><strong>Hardware:</strong> Chinese GPU testing in progress · NVIDIA · AMD · Apple Silicon · CPU</p><p><strong>Frameworks &amp; backends:</strong> <a href="https://cg.cs.tsinghua.edu.cn/jittor/">Jittor (计图)</a> (team port) · CUDA · Metal · Vulkan · WebGPU · MLX · ONNX</p><p><strong>Applications:</strong> Blender · Three.js · Snapchat AR</p><p><small>Community-reported engine integrations: Unity · Godot 4 · Unreal Engine 5.</small></p></div></div></div></div></section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@misc{zhou2026nedo,
+  title  = {Neural Deformable Optimizer},
+  author = {Zhou, Jingyu and Zhou, Chenyang and Cao, Junjie and Macklin, Miles and Chen, Anka He},
+  year   = {2026},
+  url    = {https://ankachan.github.io/Projects/NeDO/}
+}</code></pre>
+  </div>
+</section>
+
+</body>
+</html>
