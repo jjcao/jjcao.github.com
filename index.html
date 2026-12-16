@@ -11,6 +11,35 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/tiny-slider.css">
 <!-- Customized CSS for Tiny Slider-->
 <link type="text/css" rel="stylesheet" href="styles/tinySlider.css" />
+<style type="text/css">
+/* Match the existing 960 x 320 research banners. */
+#slider .nedo-highlight {
+  display: flex;
+  width: 960px;
+  height: 320px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fff;
+  color: #243a3c;
+  text-decoration: none;
+  text-align: left;
+  font-family: Arial, Helvetica, sans-serif;
+}
+#slider .nedo-highlight:focus-visible { outline: 3px solid #079baa; outline-offset: -3px; }
+#slider .nedo-copy {
+  flex: 1;
+  min-width: 0;
+  padding: 31px 12px 24px 48px;
+  box-sizing: border-box;
+}
+#slider .nedo-copy span { display: block; }
+#slider .nedo-name { color: #078e9a; font-size: 48px; font-weight: 700; line-height: 1.08; }
+#slider .nedo-subtitle { margin-top: 5px; font-size: 21px; line-height: 1.25; }
+#slider .nedo-summary { margin-top: 18px; font-size: 19px; line-height: 1.35; }
+#slider .nedo-metrics { margin-top: 17px; color: #5c6c6d; font-size: 13px; line-height: 1.5; }
+#slider .nedo-cta { margin-top: 15px; color: #078e9a; font-size: 14px; font-weight: 700; line-height: 1.4; }
+#slider .nedo-highlight img { flex: none; display: block; width: 426px; height: 320px; object-fit: contain; }
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/min/tiny-slider.js"></script>
 <!-- Customized script for Tiny Slider-->
 <script> 
@@ -48,11 +77,23 @@
       <h1 class="shadow">Recent Research</h1>
       <div id="images" class="theme-default">
         <div class="my-slider-container"><ul id="slider">
+          <li>
+            <a class="nedo-highlight" href="nedo-applications/" aria-label="NeDO: applications and collaboration">
+              <span class="nedo-copy">
+                <span class="nedo-name">NeDO</span>
+                <span class="nedo-subtitle">Neural Deformable Optimizer</span>
+                <span class="nedo-summary">Decoupling physical models<br />from solving strategies.</span>
+                <span class="nedo-metrics">110K parameters &middot; 48m 47s on one RTX 4090<br />No simulation training data</span>
+                <span class="nedo-cta">Applications &amp; collaboration &rarr;</span>
+              </span>
+              <img src="images/nedo-publication.webp" width="426" height="320" alt="NeDO simulations of garments, robotic cloth manipulation, soft bodies and paper" />
+            </a>
+          </li>
           <li><img src="images/calli-teaser.jpg" alt="" /></li>
           <li><img src="images/geotopo-corre-teaser.jpg" alt="" /></li>
           <li><img src="images/geotop-corre-pipeline.jpg" alt="" /></li>
           <li><img src="images/geotopo-blender-teaser.jpg" alt="" /></li>
-        </div>
+        </ul></div>
       </div>
     </div>
   <div id="bottom-content">
