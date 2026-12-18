@@ -436,7 +436,249 @@ footer #counter{white-space:nowrap;min-width:4.77em}
 @media(min-aspect-ratio:1/1){.training9 h2.paradigm-title{font-size:min(4.05vw,7.4vh)}}
 </style>
 <canvas></canvas><header><button type="button" id="home8" aria-label="返回封面" onclick="go(0)"><strong>NeDO</strong></button><span id="chapter"></span><div id="route" role="group" aria-label="切换章节"></div><button class="push" id="menu"><svg viewBox="0 0 24 24"><path d="M3 5h7v6H3zM14 5h7v6h-7zM3 15h7v5H3zM14 15h7v5h-7z"/></svg>目录</button><button id="full"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg><span id="ftext">全屏</span></button></header>
-<main>
+<style>
+section.rel5{font-size:min(1.38vw,2.44vh);line-height:1.52;color:#263c59;--ink:#1453c7;--tint:#eef4ff;--a:var(--ink)}
+section.green5{--ink:#007566;--tint:#eaf7f4}
+section.purple5{--ink:#6944b7;--tint:#f4f0fc}
+.rel5 h2{font-size:2.44em;font-weight:700;line-height:1.2;letter-spacing:-.032em;margin:.15em 0 .29em;color:#0b1933}
+.rel5 em,.rel5 .main5 strong,.rel5 .main5 .cat5,.rel5 .main5 .ex5 b,.con5 strong{color:var(--ink)}
+.intro5{font-size:1.09em;line-height:1.52;margin-bottom:1em}
+.split5,.duo5{display:grid;grid-template-columns:54% 42%;gap:4%;align-items:center}
+.blue5 .intro5{margin-bottom:.74em}.blue5 .con5{margin-top:.8em}.blue5 .split5{line-height:1.45}.blue5 .lit5{margin-bottom:.17em}.rows5>div{padding:.45em 0;border-top:1px solid #bac9de}
+.rows5>div:first-child,.flows5,.duo5 article{border-top:.13em solid #a8b9d0}
+.rows5>div:last-child{border-color:var(--ink);padding-bottom:0}
+.rows5 strong,.who5 strong,.duo5 strong{font-size:1.23em;color:#0b1933;line-height:1.36}
+.rows5 b{margin-left:1.1em;color:#526580}
+.rows5 .main5 b{color:var(--ink)}
+.rows5>div>div{margin-top:.18em}
+.rel5 .glass5 img{width:100%;height:auto;max-height:12.8em;margin:0;display:block;object-fit:contain;cursor:zoom-in}
+.glass5 figcaption{font-size:.91em;color:#4a607d;line-height:1.52;margin:.56em 0 0;text-align:left}
+.con5{margin:1.14em 0 .65em;display:flex;align-items:baseline;gap:1.45em;background:var(--tint);padding:.75em 1.05em;color:#10213b;font-weight:500}
+.con5>b{flex:none;color:var(--ink);font-weight:700}
+.lit5{display:flex;flex-wrap:wrap;gap:.22em 1.8em;font-size:.81em}
+.lit5 a{text-decoration:none;color:#526580}
+.lit5 a:hover{text-decoration:underline;color:var(--ink)}
+.flow5{display:grid;grid-template-columns:20% 80%;align-items:center;padding:.83em 0;border-bottom:1px solid #bdcddd}
+.flow5:last-child{border:0;padding-bottom:.2em}
+.who5 span{display:block;color:#526580;font-size:.95em;margin-top:.22em}
+.stages5,.formula5{display:flex;align-items:center;color:#10213b}
+.stages5 span{flex:none}
+.stages5 i,.formula5 i{font:normal 1.32em/1 Arial;color:#6b819a;margin:0 .75em}
+.stages5 b{color:var(--ink);font-size:1.08em}
+.why5{font-size:.96em;color:#425873;line-height:1.5;margin-top:.34em}
+.duo5{grid-template-columns:1fr 1fr;align-items:start}
+.duo5 article{padding-top:.7em}
+.duo5 article.main5{border-color:var(--ink)}
+.cat5{font-size:.95em;font-weight:700;color:#52617c;letter-spacing:.06em;margin-bottom:.22em}
+.duo5 strong{font-size:1.36em}
+.formula5{margin: .65em 0 .9em;background:#f1f5fa;height:3.75em;justify-content:center}
+.formula5 b{font-size:1.12em}
+.main5 .formula5{background:var(--tint)}
+.main5 .formula5 b{color:var(--ink)}
+.ex5{margin-top:.6em}
+.ex5 b{color:#0b1933}
+#items .apmenu5{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5em;grid-column:1/-1;border-top:1px solid #7085a3;padding-top:.6em}
+#items .apmenu5 .menuSlide{gap:.52em;font-size:.94em}
+@media(min-width:761px) and (max-height:850px){#items:has(.apmenu5){row-gap:.7em} #items:has(.apmenu5) button{padding-block:.25em}}
+@media(max-aspect-ratio:6/5),(max-width:760px){
+section.rel5{font-size:clamp(16px,2.1vw,20px)}.rel5 h2{font-size:1.77em;line-height:1.3}
+.split5,.duo5,.con5,.flow5,#items .apmenu5{display:block}.glass5,.duo5 article+article{margin-top:1.25em}
+.con5>b{display:block;margin-bottom:.35em}.who5 span{display:inline;margin:0 0 0 1em}
+.stages5,.formula5{font-size:.92em;flex-wrap:wrap;height:auto;row-gap:.32em;padding:.6em 0}
+.stages5 i,.formula5 i{margin:0 .3em}.stages5 span{flex:0 1 auto}
+.lit5{font-size:.88em}.apmenu5{margin-top:1em}
+}
+</style><style>
+.rel5 .lead6{font-size:1.045em;line-height:1.5;margin:.1em 0 1em}
+.rel5 h2{font-size:2.36em}
+section.rel5{font-size:min(1.30vw,2.28vh);line-height:1.48}
+.matrix6,.example6{border-top:.135em solid var(--ink)}
+.row6{display:grid;grid-template-columns:16% 41% 43%;align-items:center;border-bottom:1px solid #c8d3e3}
+.green5 .row6{grid-template-columns:13% 39.5% 47.5%}
+.row6>div{padding:.74em 1.45em .74em 0}
+.row6>div:last-child{padding-right:.35em}
+.row6>.tag6{font-size:1.16em;letter-spacing:-.01em;padding-right:.3em;font-weight:700;color:#0c1c36}
+.rel5 sup{font-size:.64em;font-weight:500;vertical-align:super;line-height:1;color:#627797}
+.row6.head6{font-size:.91em;color:#516580;font-weight:600}
+.row6.head6>div{padding-block:.55em}
+.row6.r7{border:0}
+.row6.r7 .tag6,.row6.r7 b,.take6 strong,.examples6 .our6>b,.examples6 .our6 span{color:var(--ink)}
+.take6{display:grid;grid-template-columns:6.25em 1fr;align-items:center;line-height:1.54;padding:.75em 1em;color:#132743;background:var(--tint);margin-top:.61em}
+.take6>b{color:var(--ink);font-size:1.05em}.take6>div{text-wrap:pretty}.row6>div{text-wrap:pretty}
+.src6{display:flex;flex-wrap:wrap;align-items:center;gap:.3em 1.32em;margin-top:.95em;color:#465e80;font-size:.815em}
+.src6 a{text-decoration:none}
+.src6 a:hover{text-decoration:underline;color:var(--ink)}
+.ref6{font-weight:600;color:var(--ink);font-size:1.07em;border-bottom:1px solid currentColor}
+.example6{display:grid;grid-template-columns:57.5% 38.5%;gap:4%;align-items:center}
+.examples6>div{padding:.94em 0;line-height:1.57}
+.examples6>div+div{border-top:1px solid #c8d3e3}
+.examples6>div>b:first-child{font-size:1.18em;color:#0b1a32;margin-right:1em}
+.examples6>div.our6>b:first-child{color:var(--ink)}
+.examples6 span{font-weight:600;color:#4b607e}
+.example6 figure img{display:block;height:auto;width:100%;max-height:9.45em;object-fit:contain;cursor:zoom-in;margin:.55em 0 .32em}
+.example6 figcaption{font-size:.88em;line-height:1.45;text-align:left;color:#4d6381}
+.eq6{color:var(--ink);font:1.24em/1.4 'Cambria Math','DejaVu Serif',serif;margin-top:.56em}
+.eq6 sub{font:normal .6em/1.1 sans-serif}
+#refbox6{width:min(91vw,1060px);max-height:87dvh;padding:0;background:#fff;color:#142445;border-radius:9px;font-size:clamp(15px,1.15vw,19px)}
+#refbox6 .rh6{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#102441;color:white;font-weight:600;padding:.78em 1.6em;gap:1em}
+#refbox6 .rh6 button{font-size:1.44em;line-height:1;color:white}
+#refbox6 article{margin:0 1.65em;padding:.97em 0;border-bottom:1px solid #ced9e8;line-height:1.38}
+#refbox6 .by6{color:#1453b6;font-weight:700;font-size:.92em}
+#refbox6 .ti6{font-size:1.06em;font-weight:650;margin:.23em 0}
+#refbox6 a{text-decoration:none}
+#refbox6 a:hover{color:#1453c7;text-decoration:underline}
+#refbox6 .au6{color:#536588;font-size:.88em}
+#refbox6 p{color:#263e58;font-size:.97em;max-width:none;margin:.5em 0}
+#refbox6 .ll6{display:flex;flex-wrap:wrap;gap:.34em 1.3em;color:#1453b6;font-size:.87em}
+@media(max-aspect-ratio:6/5),(max-width:760px){
+section.rel5{font-size:clamp(16px,2.05vw,20px)}.rel5 h2{font-size:1.76em}
+.rel5 .row6,.example6,.take6{display:block}.rel5 .row6.head6{display:none}
+.row6{padding:.6em 0}.row6>div{padding:.2em 0}.take6>b{display:block;margin-bottom:.35em}
+.src6{gap:.5em 1em;padding-bottom:.6em}.src6 .ref6{margin-right:30%}.example6 figure{margin-bottom:1em}
+#refbox6 article{margin-inline:1em}#refbox6 .rh6{padding:.94em 1em}}
+</style><style>
+.logic7{line-height:1.55;background:#f3f0fc;padding:1em 1.6em;color:#28234d}
+.blue5 .row6>div{padding-block:.62em}
+.purple5 .examples6>div{padding-block:.76em}
+.blue5 .take6>div,.purple5 .take6>div{text-wrap:pretty}
+@media(min-aspect-ratio:6/5) and (min-width:761px){.blue5 .row6{grid-template-columns:15% 39% 46%}.purple5 .example6{grid-template-columns:59% 37%}}
+</style><style>
+#items .apmenu5{grid-template-columns:repeat(4,1fr);gap:.84em}
+#items .apmenu5 .menuSlide{font-size:.88em;line-height:1.6}
+.blue5 .row6{grid-template-columns:14.2% 27.2% 26.8% 31.8%}
+.blue5 .row6>div{padding:.44em 1.12em .44em 0}
+.blue5 .row6>div:last-child{padding-right:0}
+.blue5 .row6 .tag6{font-size:1.1em;padding-right:0}
+.blue5 .row6:not(.head6)>div:not(:first-child){font-size:.975em}
+.blue5 .take6{grid-template-columns:8.1em 1fr;margin-top:.55em;padding:.64em 1em}
+.blue5 .lead6{margin-bottom:.78em}
+.blue5 .src6{margin-top:.66em}
+.green5 .take6>div{text-wrap:pretty}
+section.sum8{--ink:#76eedf;--a:var(--ink);--mut:#b2c7dd;color:white;font-size:min(1.36vw,2.42vh);line-height:1.52}
+section.sum8 h2{color:#fff;line-height:1.2;margin:.19em 0 .25em;font-size:2.55em;letter-spacing:-.035em}
+.sum8 .summaryLead8{font-size:1.09em;color:#d2e1f4;margin-bottom:1.55em}
+.pipeline8{display:grid;grid-template-columns:repeat(3,1fr);gap:4.8%;align-items:stretch}
+.p8{border-top:.16em solid var(--p);position:relative;padding-top:.67em;display:flex;flex-direction:column}
+.p8:not(:last-child):after{content:'→';position:absolute;right:-13%;font-size:1.66em;top:.95em;color:#8fa7c8}
+.p8 .stage8{color:var(--p);font-size:.95em;font-weight:600}
+.p8 strong{font-size:1.34em;line-height:1.38;margin:.24em 0 .35em;letter-spacing:-.02em}
+.explain8{color:#d0dcf1;margin-bottom:.78em;line-height:1.58}
+.p8 button{color:var(--p);margin-top:auto;font-size:.83em;text-align:left}
+.purple8{--p:#c8adff}.teal8{--p:#74eed3}.blue8{--p:#8bbdff}
+.sum8 button:hover,.sum8 a:hover{text-decoration:underline}
+.sum8 .back8{display:block;width:100%;height:2.68em;margin-top:.6em}
+.sum8 .loop8{display:flex;justify-content:center;margin:-1.85em 0 1.36em;z-index:1;font-size:.89em;color:#b3c9e6}
+.sum8 .loop8 span{padding:0 1em;background:#050c1d}
+.cap8{display:flex;align-items:baseline;gap:1.18em;font-size:1em;padding:.82em 0;border-top:1px solid #42526a;color:#f2f6ff}
+.cap8 b{color:#76eedf;flex:none}.links8{display:flex;gap:1.85em;font-size:.84em;color:#a5bcd9}
+.links8 a{text-decoration:none}.links8 button:last-child{margin-left:auto}
+@media(max-aspect-ratio:6/5),(max-width:760px){
+.blue5 .row6:not(.head6)>div{padding:.19em 0}
+.blue5 .row6 .topic11{display:inline-block;color:#435b7e;font-weight:700;font-size:.94em;margin-right:.7em}
+
+
+
+section.sum8{font-size:clamp(16px,2.05vw,20px)}section.sum8 h2{font-size:1.8em}.pipeline8,.cap8{display:block}
+.p8:not(:last-child):after,.sum8 .back8{display:none}.p8{padding-bottom:1.1em}.sum8 .loop8{margin:0 0 .68em}
+.links8{gap:.65em;flex-wrap:wrap}.links8 button:last-child{margin:0}.sum8 .summaryLead8{margin-bottom:1em}
+}
+</style><style>
+.green5 .row6{grid-template-columns:12.7% 37% 50.3%}
+.green5 .row6>div{padding-block:.54em}
+.green5 .lead6,.purple5 .lead6{margin-bottom:.7em}
+.green5 .take6,.purple5 .take6{margin-top:.44em;padding-block:.61em}
+.green5 .src6,.purple5 .src6{margin-top:.7em}
+.purple5 .examples6>div{padding:.48em 0;line-height:1.49}
+.purple5 .lead6{margin-bottom:.36em}
+.purple5 .src6{margin-top:.37em}
+.note9{font-size:.8em;color:#526685;margin-top:.48em}
+.mesh9{display:flex;align-items:center;gap:1.1em;margin-top:.7em}
+.mesh9 svg{width:6.5em;height:6.5em;flex:none}
+.mesh9 div{font-size:.93em;color:#32465e}
+.sum8 .p8 strong{font-size:1.18em}
+.sum8 .summaryLead8{margin-bottom:1.05em;font-size:1.02em}
+.sum8 .explain8{font-size:.96em;line-height:1.56}
+.sum8 .cap8{font-size:.96em;margin-top:0;padding:.69em 0}
+.sum8 .loop8{margin-bottom:1.03em}
+@media(max-width:760px){.mesh9{display:block}.sum8 .p8 strong{font-size:1.16em}}
+</style><style>
+.blue5 .row6{grid-template-columns:13.6% 30.1% 26.8% 29.5%}
+.blue5 .row6>div{padding:.4em .98em .4em 0;line-height:1.46}
+.blue5 .lead6,.green5 .lead6{margin-bottom:.5em}
+.blue5 .take6{margin-top:.38em;padding-block:.5em}
+.blue5 .src6{margin-top:.4em}
+.green5 .row6>div{padding-block:.48em;line-height:1.48}
+.sum8 .pipeline8{gap:3.7%;margin:.5em 0 1.6em}
+.sum8 .p8:after{display:none}
+.sum8 .explain8{font-size:.98em;line-height:1.6}
+.sum8 .explain8 b{color:#f7faff;font-weight:550}
+.sum8 .cap8{padding:.88em 0;font-size:1em}
+.cap8 strong{color:#76eedf}
+@media(max-width:760px){
+
+
+
+.sum8 .pipeline8{margin-bottom:0}
+.purple5 .example6,.purple5 .examples6,.rel5 .lead6,.rel5 .note9,.rel5 .take6{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.purple5 .examples6 span{display:block;margin-block:.25em}
+.purple5 h2{font-size:1.6em;overflow-wrap:anywhere}
+.purple5 .examples6>div{white-space:normal;line-break:anywhere}
+}
+</style><style>
+.topic11{display:none} .sum8 .pipeline8{margin-bottom:1.1em} .sum8 .explain8{line-height:1.51}
+.blue5 .lead6{margin-bottom:.32em} @media(max-aspect-ratio:6/5){.green5 .row6>div{padding-block:.16em}}
+.blue5 .row6{grid-template-columns:13.6% 32.7% 27.2% 26.5%}
+.blue5 .row6>div{padding:.34em 1em .34em 0;line-height:1.43}
+.blue5 .row6.head6>div{font-size:.98em}
+.blue5 .take6{margin-top:.22em;padding-block:.44em}
+.blue5 .note9{margin-top:.34em}
+@media(max-aspect-ratio:6/5),(max-width:760px){
+.blue5 .row6:not(.head6)>div{padding:.17em 0}
+.blue5 .row6 .tag6{padding-bottom:.35em}
+.blue5 .row6 .topic11{display:inline-block;white-space:nowrap}
+.blue5 .row6>div{overflow-wrap:anywhere}
+}
+</style><style>
+@media(min-width:761px) and (min-aspect-ratio:6/5){#items .apmenu5{grid-template-columns:repeat(5,1fr);gap:.3em} #items .apmenu5 button.menuSlide{font-size:.86em;gap:.34em}}
+section.bench12{--ink:#965309;--tint:#fff5e6;--a:var(--ink)}
+.bench12 .lead6{margin-bottom:.58em}
+.bench12 table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;font-size:.945em;line-height:1.4;border-top:.14em solid var(--ink);color:#263c59}
+.bench12 th,.bench12 td{vertical-align:middle;border-bottom:1px solid #c8d3e3;padding:.32em .75em .32em 0}
+.bench12 tbody tr td:last-child{padding-right:0;color:#263c59;font-weight:400}.bench12 tbody tr th:first-child{background:transparent}.bench12 tbody .m7 th:first-child{background:#eaf7f4}.bench12 .m7 td{background:#eaf7f4}
+.bench12 thead th{font-weight:650;color:#526681;font-size:.98em}
+.bench12 tbody th{border-left:.2em solid var(--row);padding-left:.56em;color:#12223d}
+.bench12 tr{--row:#2880db}.bench12 .m3,.bench12 .m4{--row:#029782}
+.bench12 .m5,.bench12 .m6{--row:#8656c5}
+.bench12 .m7{background:#eaf7f4;--row:#067466}
+.bench12 .m7 b,.bench12 .m7 th{color:#006853}
+.bench12 th a{text-decoration:none;color:inherit;white-space:nowrap}
+.bench12 th a:hover{text-decoration:underline}
+.bench12 th sup{font-size:.73em;font-weight:450}
+.bench12 .take6{margin-top:.55em;padding:.52em .87em;line-height:1.46;grid-template-columns:5.9em 1fr}
+.bench12 .src6{margin-top:.58em;font-size:.8em}
+.green5 .row6>div{padding-block:.42em}
+@media(max-aspect-ratio:6/5),(max-width:760px){
+.bench12 table,.bench12 tbody{display:block}
+.bench12 thead,.bench12 colgroup{display:none}
+.bench12 tr{display:grid;grid-template-columns:38% 62%;border-bottom:1px solid #c8d3e3;padding:.6em 0;row-gap:.25em}
+.bench12 th,.bench12 td{display:block;padding:0;border:0}
+.bench12 td:nth-child(n+3){grid-column:1/-1;padding-left:.8em}
+.bench12 td:nth-child(3){font-weight:600;color:#1b3965}
+.bench12 .src6 span{display:block}
+#items .apmenu5{display:block}
+}
+</style><style>
+.bench12 .compare13{display:grid;grid-template-columns:1fr 1fr;gap:3%;margin:.18em 0 .43em;font-size:.99em;line-height:1.47}
+.bench12 .compare13 b{display:block;font-size:1.095em;color:#143462;margin-bottom:.18em}
+.bench12 .compare13 div:nth-child(2) b{color:#047364}
+.bench12 table th,.bench12 table td{padding-block:.22em}
+.bench12 .take6{grid-template-columns:5.7em 1fr}
+.green5 .take6{grid-template-columns:5.9em 1fr}
+@media(max-aspect-ratio:6/5),(max-width:760px){
+.bench12 .compare13{display:block}
+.bench12 .compare13>div{margin-bottom:.7em}
+}
+</style><main>
 <style>
 section.deriv{font-size:min(1.43vw,2.53vh);line-height:1.52;color:#334663}
 .deriv h2{font-size:2.42em;line-height:1.23;color:#0c1830;margin:.22em 0 .6em;letter-spacing:-.04em}
@@ -502,7 +744,7 @@ section.deriv{font-size:min(1.43vw,2.53vh);line-height:1.52;color:#334663}
 <label>试探位置 x <input id="posD" type="range" min="0" max="10" step=".5" value="5"><output id="xD"></output></label>
 <div class="noteD">质量 1 kg，刚度 100 N/m，h = 0.1 s，y = 10 cm。<br>力学示意　5 cm 处，弹性力 −5 N 与惯性修正项 +5 N 抵消。</div>
 </div></div>
-<div class="endD" style="margin-top:.85em">在同一个时间步内，NeDO 根据当前梯度、上一轮梯度和上一轮位移更新，逐步修正位置，使动力学残差趋近于零。<div style="margin-top:.35em;color:#1453c7">动力学残差包含惯性项，所以本步只到达 5 cm，不会直接到达静力平衡位置 0 cm。</div></div>
+<div class="endD" style="margin-top:.85em">在同一个时间步内，NeDO 根据当前梯度及前三轮的梯度和位移更新，逐步修正位置，使动力学残差趋近于零。<div style="margin-top:.35em;color:#1453c7">动力学残差包含惯性项，所以本步只到达 5 cm，不会直接到达静力平衡位置 0 cm。</div></div>
 </section>
 <section data-title="没有时间步，梯度仍能指导更新" data-unit="1" class="light deriv">
 <small class="kicker"><b>01 神经迭代求解</b><span>从动力学到一般优化</span></small>
@@ -513,8 +755,8 @@ section.deriv{font-size:min(1.43vw,2.53vh);line-height:1.52;color:#334663}
 <div>x₀ 是含噪顶点坐标，x 是待求坐标。第一项限制顶点偏移，第二项用离散拉普拉斯算子 L 惩罚局部起伏。</div>
 <hr>
 <strong>梯度反映目标函数对顶点移动的敏感度</strong>
-<div class="eqD">gₖ = ∇f(xₖ)　　Δxₖ ≈ 𝒩<sub>θ</sub>(gₖ, gₖ₋₁, Δxₖ₋₁)</div>
-<div>k 表示优化轮次。网络根据梯度与更新历史，给出更新方向和幅度。</div>
+<div class="eqD">gₖ = ∇f(xₖ)　　Δxₖ ≈ 𝒩<sub>θ</sub>(gₖ, Hₖ)</div>
+<div>k 表示优化轮次，Hₖ 记录前三轮的梯度和位移更新。网络据此给出方向和幅度。</div>
 </div><div class="demoD">
 <strong>一维剖面　<span style="color:#73829b">含噪输入</span>　<span>平滑结果</span></strong>
 <svg viewBox="0 0 480 180" id="curveD" role="img" aria-label="含噪折线与最小二乘平滑结果"></svg>
@@ -602,6 +844,75 @@ section.deriv{font-size:min(1.43vw,2.53vh);line-height:1.52;color:#334663}
 <p>NeDO 在可变形物体仿真中初步验证了这套方法。我们相信，这种分工也能拓展到更多科学计算问题。</p>
 <p class="moon7">我们离月球还很远，但也许已经开始造火箭了。</p>
 <div class="refs"><a target="_blank" href="https://zhoujingyu.com/nedo.pdf">NeDO 论文 ↗</a><a href="https://github.com/zhojyu/nedo" target="_blank">开源代码 ↗</a><button onclick="go(0)">回到开场 ↺</button></div></div></section>
+<section class="light rel5 blue5" data-title="神经优化器 · 分辨率、拓扑与约束" data-topic="神经优化器" data-idx="1">
+<small class="kicker"><b>附录 01</b><span>神经优化器</span></small>
+<h2>从规则网格到复杂物理系统，<em>泛化的边界在哪里？</em></h2>
+<div class="lead6">Metamizer 联合训练四类物理问题，FNOpt 用矩形布片训练。NeDO 从 15 件单层服装迁移到多层服装、塑性薄片和四面体软体。</div>
+<div class="matrix6">
+<div class="row6 head6"><div>神经优化器</div><div>分辨率　加密到多大，误差如何？</div><div>断裂　如何处理连接变化？</div><div>接触　能否保证无穿透？</div></div>
+<div class="row6 r1"><div class="tag6">Metamizer <sup>[1]</sup></div><div><span class="topic11">分辨率</span>拉普拉斯实验在 400×400 上另训模型。布料复现 [2] 加密至 100×100 时，<b>15 组仅 4 组报告误差，另有序列发散。</b></div><div><span class="topic11">断裂</span>U-Net 按行列取邻居。<b>撕裂后，断边不会自动改变卷积邻域。</b>原文未验证撕裂效果。</div><div><span class="topic11">接触</span>布料模型未考虑自碰撞。<b>两层布接近时没有自接触力，</b>更新时也不检查是否发生自交。</div></div>
+<div class="row6 r2"><div class="tag6">FNOpt <sup>[2]</sup></div><div><span class="topic11">分辨率</span>32×32 训练，最高测试到 <b>100×100</b>，每边 3.125 倍，顶点数 9.77 倍。每步 10 次迭代，误差 6.7 → 4.7。<b>减至 5 次，误差 9.8 → 34.8。</b></div><div><span class="topic11">断裂</span>二维 FFT 依赖矩形网格。<b>撕裂会切断局部连接，调整行列数无法表示这些断边。</b></div><div><span class="topic11">接触</span>可在求解时加入排斥损失。它会惩罚过近的顶点，<b>但没有强制每次更新都满足无穿透约束。</b></div></div>
+<div class="row6 r7"><div class="tag6">NeDO <sup>[7]</sup></div><div><span class="topic11">分辨率</span>同一网络求解 225 至 <b>50.1 万顶点</b>的四面体梁。每步 10 次迭代，最细网格梁长比参考值长约 12%，VBD 长约 160%。</div><div><span class="topic11">断裂</span><b>断裂后按新网格的边传递信息，网络权重不变。</b>已验证 2.4 万顶点的布料撕裂和 3.9 万四面体的玻璃杯破碎。</div><div><span class="topic11">接触</span>梯度包含接触力与摩擦力。从无穿透状态出发，<b>DAT [8] 逐轮截断危险位移，保持无穿透。</b></div></div>
+</div>
+<div class="take6"><b>NeDO 的贡献</b><div>同一套权重跨三角网格和四面体网格复用。<strong>断裂后按新连接求解，接触时由 DAT 保障无穿透。</strong></div></div>
+<div class="note9">[2] 用布料单独重训 Metamizer。FNOpt 报告平均 Chamfer 距离 ×10³，与梁长偏差不可直接比较。</div>
+<div class="src6"><button class="ref6" onclick="openRef6(1)" aria-haspopup="dialog">参考文献与证据　＋</button><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/911dd89c81efc624c4e1c39381179505-Paper-Conference.pdf" target="_blank" rel="noopener">[1] Wandel et al. · ICLR 2025 ↗</a><a href="https://arxiv.org/pdf/2512.05762" target="_blank" rel="noopener">[2] Chen et al. · WACV 2026 ↗</a><a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener">[7] Zhou et al. · 2026 ↗</a><a href="https://arxiv.org/pdf/2604.15513#page=4" target="_blank" rel="noopener">[8] Chen et al. · 2026 ↗</a></div>
+</section><section class="light rel5 green5" data-title="混合神经求解器 · 迭代分工与计算代价" data-topic="混合神经求解器" data-idx="2">
+<small class="kicker"><b>附录 02</b><span>混合神经求解器</span></small>
+<h2>从辅助传统迭代到<em>直接预测更新方向和步长</em></h2>
+<div class="lead6">HINTS 和 SNAP 用网络改进已有求解器。NeDO 让网络承担每轮位置更新，换物理模型时，无需再配一套传统迭代器。</div>
+<div class="matrix6">
+<div class="row6 head6"><div>方法</div><div>谁来决定更新？</div><div>能解决什么问题？需要付出什么代价？</div></div>
+<div class="row6 r3"><div class="tag6">HINTS <sup>[3]</sup></div><div>在多重网格的各层，传统迭代消减局部起伏，DeepONet 定期修正大范围误差。</div><div><b>神经修正能改善收敛性。</b>二维 Helmholtz 算例中，传统多重网格发散，混合方法约 3 个 V 循环收敛。换问题时仍须选择合适的传统迭代器和网络调用频率。</div></div>
+<div class="row6 r4"><div class="tag6">SNAP <sup>[4]</sup></div><div>先做传统优化步，再让网络给出方向。若为下降方向，用 Armijo 回溯线搜索确定步长。</div><div><b>验收条件是目标函数充分下降。</b>每试一个步长都要计算目标值。若下降不足就缩短步长，若始终不合格就只保留传统步。论文未报告试算耗时。</div></div>
+<div class="row6 r7"><div class="tag6">NeDO <sup>[7]</sup></div><div>网络直接预测位移，一次给出方向和步长。接触时，DAT [8] 另行处理几何约束。</div><div><b>省去传统优化步和为选步长而反复计算目标值的工作。</b>双层服装消融中，额外加线搜索起初收敛更快，约 25 轮后残差停滞。未加时最终残差约为加线搜索时的 <b>1/3</b> [7，图 30]。</div></div>
+</div>
+<div class="take6"><b>两种保障</b><div><strong>SNAP 的线搜索检验目标值是否充分下降，防穿透线搜索检验运动路径是否安全。</strong>例如，IPC 用连续碰撞检测找出最早碰撞时刻，据此限制全局步长。NeDO 的 DAT 逐顶点截断，袖口受限时，远离接触的衣摆仍可走完整步。</div></div>
+<div class="src6"><button class="ref6" onclick="openRef6(2)" aria-haspopup="dialog">参考文献与证据　＋</button><a href="https://doi.org/10.1038/s42256-024-00910-x" target="_blank" rel="noopener">[3] Zhang et al. · Nat. Mach. Intell. 2024 ↗</a><a href="https://arxiv.org/pdf/2610.38790" target="_blank" rel="noopener">[4] Lee et al. · arXiv 2026 ↗</a><a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener">[7] Zhou et al. · 2026 ↗</a><a href="https://arxiv.org/pdf/2604.15513" target="_blank" rel="noopener">[8] Chen et al. · 2026 ↗</a></div>
+</section><section class="light rel5 purple5" data-title="变分神经算子 · 解映射与迭代规则的泛化" data-topic="变分神经算子" data-idx="3">
+<small class="kicker"><b>附录 03</b><span>变分神经算子</span></small>
+<h2>解映射与迭代规则，<em>各自能泛化到什么范围？</em></h2>
+<div class="lead6">三者都能借助物理方程训练。区别在于求解时，新的物理作用通过什么途径传给网络。</div>
+<div class="example6"><div class="examples6">
+<div><b>VINO <sup>[5]</sup></b><span>在给定问题族内直接预测解</span>　梁实验把载荷作为输入，能预测新载荷下的位移。开孔板实验则固定载荷，学习从孔形到位移的映射。<b>输入不变，直接预测就不变。</b></div>
+<div><b>VOL <sup>[6]</sup></b><span>训练时用方程修正，推理时直接预测</span>　弹性板网络可泛化到新的纤维角度场。训练时用共轭梯度法修正预测。<b>直接推理时不再执行这一步，新方程无法通过这一步影响预测。</b></div>
+<div class="our6"><b>NeDO <sup>[7]</sup></b><span>求解时每轮重新计算物理梯度</span>　新物理项改变梯度后，网络便能据此修正位置。<b>在右图的缝合实验中，原网络无需增加输入通道或重训。</b></div>
+</div><figure><img src="images/stitching.png" role="button" aria-haspopup="dialog" title="点击放大" alt="图 5b　缝合多层裙摆的踢腿序列"><figcaption>NeDO 原文图 5b　训练时没有缝合能。测试时加入该项，网络通过梯度感知缝合力，踢腿时裁片保持相连。</figcaption>
+<div class="eq6">∇G<sub>新</sub> = ∇G<sub>原</sub> + ∇E<sub>缝合</sub></div></figure></div>
+<div class="take6"><b>对比结论</b><div><strong>改变已有输入的取值</strong>，解映射可以直接给出新预测。<strong>引入原输入无法区分的新物理项</strong>，固定的解映射需要补充信息或另做求解。NeDO 在推理时读取新方程的梯度，因而能复用原来的迭代规则。</div></div>
+<div class="note9">比较针对原文的推理流程。右图验证了新增缝合能的迁移效果，其他物理项的求解精度仍需分别验证。</div>
+<div class="src6"><button class="ref6" onclick="openRef6(3)" aria-haspopup="dialog">参考文献与证据　＋</button><a href="https://doi.org/10.1016/j.cma.2025.117785" target="_blank" rel="noopener">[5] Eshaghi et al. · CMAME 2025 ↗</a><a href="https://doi.org/10.1016/j.jmps.2024.105714" target="_blank" rel="noopener">[6] Xu et al. · JMPS 2024 ↗</a><a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener">[7] Zhou et al. · 2026 ↗</a></div>
+</section>
+<section class="light rel5 bench12" data-title="规模与计算效率 · 七种方法的实测结果" data-topic="规模与效率" data-idx="4">
+<small class="kicker"><b>附录 04</b><span>规模与计算效率</span></small>
+<h2>大规模求解能力<em>从哪里来？</em></h2>
+<div class="compare13">
+<div><b>HINTS 的规模扩展主要靠传统数值框架</b>F-GMRES 配传统多重网格也能求解 446 万自由度的系统。引入神经修正的主要收益是加快收敛。</div>
+<div><b>NeDO 直接复用在小网格上学到的更新规则</b>四面体梁有 50.1 万个顶点，约为最大训练服装的 41 倍。换模型、增大规模，都无需重训或另配迭代器。</div>
+</div>
+<table aria-label="论文实测规模与计时"><colgroup><col style="width:13.5%"><col style="width:18.5%"><col style="width:24%"><col style="width:44%"></colgroup>
+<thead><tr><th>方法与出处 ↗</th><th>论文算例</th><th>实测规模</th><th>计算时间与实验条件</th></tr></thead><tbody><tr class="m1"><th scope="row"><a href="https://openreview.net/attachment?id=60TXv9Xif5&name=pdf#page=18" target="_blank" rel="noopener">Metamizer <sup>[1]</sup></a></th><td>二维 Laplace 方程</td><td>400 × 400，16 万网格点</td><td><b>0.22 秒</b>。该分辨率单独训练了网络。</td></tr><tr class="m2"><th scope="row"><a href="https://arxiv.org/pdf/2512.05762#page=15" target="_blank" rel="noopener">FNOpt <sup>[2]</sup></a></th><td>矩形布料</td><td>100 × 100，1 万顶点</td><td>32 × 32 训练。每步 10 次迭代，<b>61.7 毫秒/帧</b>。</td></tr><tr class="m3"><th scope="row"><a href="https://arxiv.org/pdf/2208.13273#page=14" target="_blank" rel="noopener">HINTS <sup>[3]</sup></a></th><td>三维 Helmholtz 方程</td><td><b>446.2 万自由度</b></td><td>波数约 6 时，默认 AMG 约 700 秒，<b>HINTS-MG 约 290 秒</b>。</td></tr><tr class="m4"><th scope="row"><a href="https://arxiv.org/pdf/2610.38790#page=22" target="_blank" rel="noopener">SNAP <sup>[4]</sup></a></th><td>二维非线性 Poisson 方程</td><td>约 241 × 241，5.81 万自由度</td><td>只报告迭代次数，<b>未报告求解耗时</b>。</td></tr><tr class="m5"><th scope="row"><a href="https://arxiv.org/pdf/2411.06587#page=17" target="_blank" rel="noopener">VINO <sup>[5]</sup></a></th><td>二维开孔板</td><td>200 × 200，4 万采样点</td><td>未列耗时。另一个 200 × 50 梁算例推理约 70 毫秒。</td></tr><tr class="m6"><th scope="row"><a href="https://arxiv.org/pdf/2304.04234#page=13" target="_blank" rel="noopener">VOL <sup>[6]</sup></a></th><td>二维变刚度弹性板</td><td>513 × 513，26.32 万网格点</td><td>各分辨率分别训练。测试误差 1.89%，未列推理时间。</td></tr><tr class="m7"><th scope="row"><a href="https://zhoujingyu.com/nedo.pdf#page=9" target="_blank" rel="noopener">NeDO <sup>[7]</sup></a></th><td>三维四面体梁</td><td><b>50.1 万顶点</b>，约 150 万位置分量</td><td>未列耗时。每步 10 轮，梁长偏差 <b>约 12%</b>，VBD 约 160%。</td></tr><tr class="m7"><th scope="row"><a href="https://zhoujingyu.com/nedo.pdf#page=18" target="_blank" rel="noopener">NeDO <sup>[7]</sup></a></th><td>双层服装</td><td>2.31 万顶点，4.54 万三角形</td><td>每步 5 轮，NeDO <b>64.98 FPS</b>，VBD 12.12 FPS。</td></tr></tbody></table>
+<div class="take6"><b>同题对比</b><div>双层服装用相同时间步、每步 5 轮，<strong>NeDO 帧率为 VBD 的 5.36 倍</strong>，衣物与人体的相交三角形对数从每帧平均 294.18 降至 0。</div></div>
+<div class="src6"><button class="ref6" onclick="openRef6(4)" aria-haspopup="dialog">参考文献与证据　＋</button><span>HINTS 与 SNAP 数据取自各自图 6。跨论文耗时不可直接排名。NeDO 更高分辨率尚未测试。</span></div>
+</section>
+<section class="rel5 plain sum8" data-title="总结 · NeDO 的独特贡献" data-topic="创新总结" data-idx="5">
+<small class="kicker"><b>附录总结</b><span>NeDO 的独特贡献</span></small>
+<h2>NeDO 在每轮迭代中统一了<em>跨模型求解与无穿透保障</em></h2>
+<div class="summaryLead8">隐式欧拉每一步，物理模型提供梯度，约 11 万个参数的网络预测位移，DAT 截断危险位移。下一轮从安全位置继续求解。</div>
+<div class="pipeline8">
+<div class="p8 blue8"><div class="stage8">01　Metamizer · FNOpt</div><strong>跨网格求解，逐轮保障无穿透</strong>
+<div class="explain8">两者都依赖规则网格，也都缺少无穿透保障。NeDO 按新连接传递信息，DAT 逐顶点截断危险位移。<b>断裂后仍能继续求解，密集接触下仍能保障无穿透。</b></div>
+<button onclick="go(19)">A-P20　网格与约束 ↗</button></div>
+<div class="p8 teal8"><div class="stage8">02　HINTS · SNAP</div><strong>网络直接决定方向与步长</strong>
+<div class="explain8">HINTS 依托传统迭代器，SNAP 还要试算步长以确保目标值充分下降。<b>NeDO 直接预测位移，换模型时无需另配迭代器，求解时也省去反复选步长的计算。</b></div>
+<button onclick="go(20)">A-P21　迭代分工与代价 ↗</button></div>
+<div class="p8 purple8"><div class="stage8">03　VINO · VOL</div><strong>跨物理模型复用求解规则</strong>
+<div class="explain8">解映射只能区分输入中体现的变化。NeDO 每轮读取当前方程的梯度，<b>换本构模型时，新的内力通过梯度进入迭代。</b>从弹性服装到塑性薄片，网络输入形式与权重都不变。</div>
+<button onclick="go(21)">A-P22　物理模型与求解解耦 ↗</button></div>
+</div>
+<div class="cap8"><b>同一套权重</b><div>仅用 15 件单层服装训练，无需参考解。同一网络已求解 50.1 万顶点的四面体梁，并能处理撕裂和破碎。双层服装每步迭代 5 次达到 <strong>64.98 FPS</strong>，三类相交计数均为零。</div></div>
+<div class="links8"><button onclick="openRef6(5)" aria-haspopup="dialog" class="ref6">全部参考文献　＋</button><button onclick="go(22)">A-P23　规模与效率 ↗</button><a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener">NeDO 论文 ↗</a><button onclick="go(2)">回到求解范式　↺</button></div>
+</section>
 </main>
 <footer><b id="counter"></b><nav aria-label="切换幻灯片"></nav><button id="prev" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button></footer>
 <dialog id="overview8" aria-labelledby="menuTitle"><button id="close" aria-label="关闭">×</button><div id="menuTitle"></div><div id="items"></div><img id="zoom" hidden alt=""></dialog><dialog id="compare"><button style="float:right;font-size:1.6em" aria-label="关闭" onclick="this.closest('dialog').close()">×</button><h3>穿透有多少？</h3>
@@ -651,6 +962,7 @@ const columnLists=chapters.map((ch,n)=>{
  group.append(head);items.append(group)
  return group
 })
+const apmenu5=document.createElement('div');apmenu5.className='apmenu5';items.append(apmenu5)
 ss.forEach((page,j)=>{
  const chapter=Number(page.dataset.unit||0)
  const pageLabel=pad(j+1)+' '+page.dataset.title
@@ -661,7 +973,13 @@ ss.forEach((page,j)=>{
  const m=button8('menuSlide','',()=>{dlg.close();go(j)})
  const num=document.createElement('span');num.textContent=pad(j+1)
  m.append(num,document.createTextNode(page.dataset.title))
- const area=chapter?columnLists[chapter-1]:openPages
+ const appendix=page.classList.contains('rel5');if(appendix){
+ m.classList.add('apx');if(page.dataset.idx==='1')b.classList.add('break8');
+ m.lastChild.nodeValue='附录 · '+page.dataset.topic;m.title=pageLabel;
+ const tone=['#6596fa','#25ba9c','#b392ff','#ebae56','#80d7ea'][Number(page.dataset.idx)-1];
+ m.style.setProperty('--unit',tone);b.style.setProperty('--unit',tone)
+ }
+ const area=appendix?apmenu5:(chapter?columnLists[chapter-1]:openPages)
  area.append(m);menuPages.push(m)
 })
 function go(j){
@@ -672,7 +990,7 @@ function go(j){
  document.body.className=page.classList.contains('light')?'light':''
  document.body.dataset.now=unit
  $('#chapter').hidden=unit>0
- $('#chapter').textContent=i===0?'NEURAL DEFORMABLE OPTIMIZER':'意义与愿景　 /　报告提纲'
+ $('#chapter').textContent=page.classList.contains('rel5')?'意义与愿景　 /　附录':i===0?'NEURAL DEFORMABLE OPTIMIZER':'意义与愿景　 /　报告提纲'
  route.hidden=unit===0
  chapterTabs.forEach((b,n)=>{if(n+1===unit)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
  $('#counter').textContent=pad(i+1)+' / '+ss.length
@@ -770,7 +1088,7 @@ depthControl.addEventListener('touchend',event=>event.stopPropagation())
 drawIndentation()
 
 onresize=()=>{cancelAnimationFrame(frame);draw()};go((parseInt(location.hash.slice(1))||1)-1)
-const parts=[["物理模型变了，求解策略可以复用", "建模决定优化目标，求解器决定如何更新变量。以隐式欧拉为例，物理模型与时间离散共同确定增量势能，求解器通过梯度获得反馈。"], ["网络学习每一轮如何更新解", "网络结合当前梯度、上一轮梯度和上一轮位移更新，为每个顶点提出新的位移。一个时间步内，网络可以多次修正求解结果。"], ["把约束检查放进每轮迭代", "从无穿透的初始状态出发，分割与截断算法（DAT）限制每轮更新的安全位移。即使位移被截断，求解器仍能在同一时间步内继续迭代。"]];
+const parts=[["物理模型变了，求解策略可以复用", "建模决定优化目标，求解器决定如何更新变量。以隐式欧拉为例，物理模型与时间离散共同确定增量势能，求解器通过梯度获得反馈。"], ["网络学习每一轮如何更新解", "网络结合当前梯度及前三轮的梯度和位移更新，为每个顶点提出新的位移。一个时间步内，网络可以多次修正求解结果。"], ["把约束检查放进每轮迭代", "从无穿透的初始状态出发，分割与截断算法（DAT）限制每轮更新的安全位移。即使位移被截断，求解器仍能在同一时间步内继续迭代。"]];
 const choices=[...document.querySelectorAll('.steps button')]
 function selectStep(n){choices.forEach((e,k)=>e.setAttribute('aria-pressed',k===n));$('#explain').innerHTML='<strong>'+parts[n][0]+'</strong><p>'+parts[n][1]+'</p>'}
 choices.forEach((e,k)=>e.onclick=()=>selectStep(k));selectStep(0)
@@ -796,4 +1114,6 @@ function denoise(){
  $('#curveD').innerHTML=[b,A.map(row=>row[n])].map((arr,j)=>'<polyline points="'+arr.map((v,i)=>(8+i*14.5)+','+v).join(' ')+'" fill="none" stroke="'+(j?'#1453c7':'#96a4ba')+'" stroke-width="'+(j?4:2)+'"/>'+arr.map((v,i)=>'<circle cx="'+(8+i*14.5)+'" cy="'+v+'" r="3" fill="'+(j?'#1453c7':'#96a4ba')+'"/>').join('')).join('');
 }
 $('#posD').oninput=spring;$('#regD').oninput=denoise;spring();denoise();
-</script></html>
+</script><dialog id="refbox6" aria-labelledby="rht6"><div class="rh6"><span id="rht6"></span><button aria-label="关闭参考文献" onclick="this.closest('dialog').close()">×</button></div><div data-rg="1" hidden><article><div class="by6">[1]　Metamizer　·　ICLR 2025</div><div class="ti6"><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/911dd89c81efc624c4e1c39381179505-Paper-Conference.pdf" target="_blank" rel="noopener">Metamizer: A Versatile Neural Optimizer for Fast and Accurate Physics Simulations ↗</a></div><div class="au6">Nils Wandel, Stefan Schulz, Reinhard Klein</div><p><b>规模与时间</b>　图 18 的 400×400 拉普拉斯算例中，Metamizer 在 0.22 秒后损失达到 6.22 × 10⁻³²。这是单独训练的高分辨率模型。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://openreview.net/attachment?id=60TXv9Xif5&name=pdf#page=18">图 18 · 400×400 计时 ↗</a></div><p>第 5–6 页说明多种方程并行训练、共用一套权重。§5.2.3 的布料算例使用规则质点弹簧网格。第 10 页把支持自碰撞、扩展到图网络列为未来工作。论文没有撕裂实验，无法据此评价断裂后的精度或稳定性。附录的 400×400 拉普拉斯实验另训了网络。训练代码把四类样本合并更新同一模型，DatasetPoisson 默认训练源项为零，即拉普拉斯方程。</p><p>FNOpt §4 用布料数据单独重训 Metamizer，区别于 Metamizer 原论文的多任务模型。表 1 的 100×100 栏有 4 个数值、11 个空缺。正文说明一条序列在 100×100 时发散，不能据表把所有空缺都算作发散。</p><div class="ll6"><a href="https://arxiv.org/pdf/2512.05762#page=4" target="_blank" rel="noopener">FNOpt · 基线设置 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=6" target="_blank" rel="noopener">表 1 · 分辨率测试 ↗</a><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/911dd89c81efc624c4e1c39381179505-Paper-Conference.pdf#page=5" target="_blank" rel="noopener">联合训练 ↗</a><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/911dd89c81efc624c4e1c39381179505-Paper-Conference.pdf#page=10" target="_blank" rel="noopener">原文局限 ↗</a><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/911dd89c81efc624c4e1c39381179505-Paper-Conference.pdf#page=16" target="_blank" rel="noopener">另训模型 ↗</a><a href="https://github.com/wandeln/Metamizer/blob/f1f7166f0c385ac6f80abc28ca6cc83fc4521c36/train.py#L46-L130" target="_blank" rel="noopener">训练代码 ↗</a><a href="https://github.com/wandeln/Metamizer/blob/f1f7166f0c385ac6f80abc28ca6cc83fc4521c36/dataset_utils.py#L50-L111" target="_blank" rel="noopener">批次合并 ↗</a><a href="https://github.com/wandeln/Metamizer/blob/f1f7166f0c385ac6f80abc28ca6cc83fc4521c36/dataset_poisson.py#L82-L97" target="_blank" rel="noopener">训练源项 f = 0 ↗</a></div></article><article><div class="by6">[2]　FNOpt　·　WACV 2026</div><div class="ti6"><a href="https://arxiv.org/pdf/2512.05762" target="_blank" rel="noopener">FNOpt: Resolution-Agnostic, Self-Supervised Cloth Simulation using Meta-Optimization with Fourier Neural Operators ↗</a></div><div class="au6">Ruochen Chen, Thuy Tran, Shaifali Parashar</div><p>§3.1 使用 FNO。加密后，布料在参数域仍能按行列排成规则数组，二维快速傅里叶变换（FFT）可沿两轴计算。一般三角网格只给出顶点及连接关系，直接把顶点编号排成矩阵并不能保留这种关系。作者在第 8 页明确将任意拓扑列为未来工作。表 5 统计排斥损失超阈值的帧数，无法据此保证无穿透。</p><p>仅在 32×32 上训练，最大实测网格为 100×100，顶点数从 1,024 增至 10,000，约为训练时的 9.77 倍。图 9 的非正方形网格最长边也只有 100 个顶点。论文没有验证更大规模，无法推断算法的极限。表 7 报告 32×32、64×64、100×100 三档平均 Chamfer 距离（×10³，越小越好）。每步 5 次迭代分别为 9.8、20.5、34.8，10 次为 6.7、4.8、4.7。100×100 时，迭代从 5 次增至 10 次，耗时从 32.4 增至 61.7 ms/帧。该实验说明细网格对迭代预算敏感。</p><p>§3.4 推理时可免重训增加顶点排斥项。该项属于软惩罚。减小排斥损失并不要求每次更新都满足无穿透约束。</p><div class="ll6"><a href="https://arxiv.org/pdf/2512.05762#page=4" target="_blank" rel="noopener">§3.4 · 排斥项 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=6" target="_blank" rel="noopener">表 1 · 泛化 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=15" target="_blank" rel="noopener">表 7 · 迭代与误差 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=11" target="_blank" rel="noopener">图 9 · 矩形网格 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=5" target="_blank" rel="noopener">跨分辨率 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=8" target="_blank" rel="noopener">适用限制 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=14" target="_blank" rel="noopener">表 5 ↗</a><a href="https://www.jmlr.org/papers/v24/23-0064.html" target="_blank" rel="noopener">Li 等 · Geo-FNO · JMLR 2023 · 不规则域映射 ↗</a></div></article><article><div class="by6">[7]　NeDO　·　2026</div><div class="ti6"><a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener">Neural Deformable Optimizer ↗</a></div><div class="au6">Jingyu Zhou, Chenyang Zhou, Junjie Cao, Miles Macklin, Anka He Chen</div><p><b>规模与实测时间分开报告</b>　图 26 的梁约 501,000 个顶点，按每个顶点三个位置分量计算约有 150 万个坐标分量，未扣除固定端。顶点数约为最大训练服装的 41.2 倍。不同物体之间比较的是顶点规模。表 4 的双层服装时间步为 1/300 秒，5 次迭代平均 3.08 毫秒/步，按 60 Hz 显示计算有效帧率为 64.98 FPS。表 1 中，同一双层服装、相同时间步和迭代次数下，VBD 为 12.12 FPS，NeDO 的帧率是其 5.36 倍。两者每帧平均衣物与人体相交三角形对数分别为 294.18 和 0。这里比较固定迭代次数下的速度和相交统计，不代表相同残差下的加速倍数。<br><b>线搜索消融</b>　图 30 在双层服装上比较是否额外进行线搜索，指标为各时间步平均的相对残差。加线搜索初期收敛更快，约 25 轮后残差停滞。未加线搜索的最终残差约为前者的三分之一。这组实验没有用 SNAP 替换 NeDO，也没有单独测量 DAT 与线搜索的速度差。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://zhoujingyu.com/nedo.pdf#page=13">图 30 · 线搜索消融 ↗</a><a target="_blank" rel="noopener" href="https://zhoujingyu.com/nedo.pdf#page=18">表 4 · 场景计时 ↗</a></div><p>15 件单层服装与 56 段人体运动。网络用更新后的增量势能训练，不使用参考仿真轨迹。测试沿用同一套权重，隐式欧拉时间离散保持不变。表 1 与表 4 报告双层服装实验。步长 1/300 秒，5 次迭代，有效帧率 64.98 FPS。45,400 是三角形数。三类相交三角形对的每帧平均数均为 0，论文未列每轮活跃接触对数。霹雳舞序列每步 5 次迭代会锁死，20 次时完成。图 11–12 展示 23,987 个顶点的布料撕裂和 39,070 个四面体的玻璃杯破碎。</p><p>训练服装的顶点数范围为 971 到 12,146，平均 5,185。图 26 使用同一网络求解 225、约 1.1 万和约 50.1 万顶点的梁，每步 10 次迭代。2 秒时，最细网格上 NeDO 和 VBD 的梁长分别比参考解长约 12% 和 160%。这检验的是固定迭代次数下的精度，不能推出采样密度对更新完全没有影响。</p><div class="ll6"><a href="https://zhoujingyu.com/nedo.pdf#page=9" target="_blank" rel="noopener">§4.5 · 梁长偏差 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=5" target="_blank" rel="noopener">§3.2 · 联合截断 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=3" target="_blank" rel="noopener">式 1 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=5" target="_blank" rel="noopener">训练与 DAT ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=9" target="_blank" rel="noopener">表 1 · 相交统计 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=18" target="_blank" rel="noopener">表 4 · 规模与帧率 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=6" target="_blank" rel="noopener">§4.2 泛化 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=7" target="_blank" rel="noopener">撕裂与破碎 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=10" target="_blank" rel="noopener">图 26 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=16" target="_blank" rel="noopener">训练集 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=20" target="_blank" rel="noopener">缝合实验 ↗</a></div></article><article><div class="by6">[8]　DAT　·　2026</div><div class="ti6"><a href="https://arxiv.org/pdf/2604.15513" target="_blank" rel="noopener">Divide and Truncate: A Penetration and Inversion Free Framework for Coupled Multi-physics Systems ↗</a></div><div class="au6">Anka H. Chen, Jerry Hsu, Youssef Ayman, Miles Macklin</div><p><b>步长选择与防穿透</b>　SNAP 的 Armijo 条件检验目标值能否充分下降。该条件不检查运动路径。IPC 等方法用连续碰撞检测（CCD）计算首次碰撞时间，把安全步长作为全局上界，局部碰撞可能让所有顶点同时缩步。一个算法可以同时使用几何步长上界和 Armijo 下降检验。Planar-DAT 根据局部接触分隔平面为每个顶点分别限制运动。相对某个分隔平面，平行或远离平面的运动不受该平面限制。多处接触时仍需满足其他分隔平面的约束。DAT 不提供 Armijo 的充分下降保证。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2604.15513#page=2">§2.1 · IPC 的连续碰撞检测 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2604.15513#page=4">式 16 · 逐顶点缩放 ↗</a></div><p>Planar-DAT 对各顶点的位移做几何截断。无穿透保障以初始状态无穿透、相关运动均纳入碰撞处理等条件为前提。</p><div class="ll6"><a href="https://arxiv.org/pdf/2604.15513#page=4" target="_blank" rel="noopener">§3.3 · 式 16 ↗</a></div></article></div><div data-rg="2" hidden><article><div class="by6">[3]　HINTS　·　Nature Machine Intelligence 2024</div><div class="ti6"><a href="https://doi.org/10.1038/s42256-024-00910-x" target="_blank" rel="noopener">Blending neural operators and relaxation methods in PDE numerical solvers ↗</a></div><div class="au6">Enrui Zhang, Adar Kahana, Alena Kopaničáková, Eli Turkel, Rishikesh Ranade, Jay Pathak, George Em Karniadakis</div><p><b>三维大规模求解的分工</b>　F-GMRES 负责外层迭代，五层多重网格用粗细网格之间的修正来预处理线性系统。HINTS-Jacobi 在各层交替使用 Jacobi 和 DeepONet，主要分别消减高频和低频误差。<br><b>网络的贡献</b>　图 5b 在二维 Helmholtz 算例上比较传统松弛与混合松弛。前者发散，后者约 3 个 V 循环收敛。图 6 在三维空心圆柱上对比 HINTS-MG 和默认 HYPRE AMG，未固定其余部件单独移除 DeepONet。最高分辨率 4,462,368 自由度、波数约 6 时，两条曲线末端约为 290 秒和 700 秒。两套方案都能解到同样的规模。判断规模扩展主要由经典框架支撑，依据是两者的共同结构和求解结果。约 700 秒与 290 秒的差异反映两套完整预条件器的差别，无法从图 6 分离出 DeepONet 单独贡献的加速倍数。<br>补充材料 S3.3 指出，该实现的大部分耗时来自把非结构网格上的残差插值到网络输入网格。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2208.13273#page=10">图 5 · 文字分析 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2208.13273#page=12">图 5 · 混合松弛 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2208.13273#page=14">图 6 · 三维计时 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2208.13273#page=15">§2.5.2 · 预条件器 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2208.13273#page=36">S3.3 · 耗时来源 ↗</a></div><div class="mesh9"><svg viewBox="0 0 128 128" role="img" aria-label="单位正方形去掉右上四分之一，余下的 L 形区域划分为三角形"><path d="M4 4h20v20h-20z M4 24l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 24h20v20h-20z M4 44l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 44h20v20h-20z M4 64l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 64h20v20h-20z M4 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 84h20v20h-20z M4 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 104h20v20h-20z M4 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 4h20v20h-20z M24 24l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 24h20v20h-20z M24 44l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 44h20v20h-20z M24 64l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 64h20v20h-20z M24 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 84h20v20h-20z M24 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 104h20v20h-20z M24 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 4h20v20h-20z M44 24l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 24h20v20h-20z M44 44l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 44h20v20h-20z M44 64l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 64h20v20h-20z M44 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 84h20v20h-20z M44 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 104h20v20h-20z M44 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M64 64h20v20h-20z M64 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M64 84h20v20h-20z M64 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M64 104h20v20h-20z M64 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M84 64h20v20h-20z M84 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M84 84h20v20h-20z M84 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M84 104h20v20h-20z M84 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M104 64h20v20h-20z M104 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M104 84h20v20h-20z M104 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M104 104h20v20h-20z M104 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 4H64V64H124V124H4Z" fill="none" stroke="#174b82" stroke-width="2"/><path d="M64 4H124V64" stroke="#91a0b4" stroke-dasharray="4 3" fill="none"/></svg><div><b>二维 Poisson 方程的网格迁移实验</b>　把正方形右上角的四分之一去掉，余下的 L 形区域划分成三角形，用有限元求解。DeepONet 在均匀网格上训练，求解时每 14 次 Jacobi 更新配合 1 次网络修正。左图是区域划分示意。</div></div><p>另一个一维 Poisson 实验比较 100 个算例。按每次迭代的残差下降速率衡量，最优网络调用占比从 1/16 到 1/6 不等，平均约 1/12。这个比例并非实际耗时占比。</p><div class="ll6"><a href="https://arxiv.org/pdf/2208.13273#page=6" target="_blank" rel="noopener">配对训练 ↗</a><a href="https://arxiv.org/pdf/2208.13273#page=11" target="_blank" rel="noopener">图 4 ↗</a><a href="https://arxiv.org/pdf/2208.13273#page=13" target="_blank" rel="noopener">泛化范围 ↗</a><a href="https://arxiv.org/pdf/2208.13273#page=32" target="_blank" rel="noopener">调用频率 · 补充材料 S3.1 ↗</a></div></article><article><div class="by6">[4]　SNAP　·　arXiv:2610.38790 · 2026</div><div class="ti6"><a href="https://arxiv.org/pdf/2610.38790" target="_blank" rel="noopener">Safeguarded Neurally-Accelerated Preconditioning (SNAP) framework for Nonlinear Optimization ↗</a></div><div class="au6">Youngkyu Lee, George Em Karniadakis, Alena Kopaničáková</div><p>图 6 用 SNAP 为 N-GMRES 做预条件。依据横坐标刻度读取，最大横坐标约 241，每个方向有约 241 个未知数，故总数约 58,081。纵坐标是迭代数。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2610.38790#page=22">图 6 · 分辨率 ↗</a></div><p>算法 2.1 先执行传统优化步。六类问题分别报告训练结果，参考解由带线搜索的牛顿法计算。图 6 测试非线性 Poisson 问题的网格加密。表 3 比较 N-GMRES 的不同预条件器。在非线性 Helmholtz 问题上，NJ-GD 平均需 56.2 次外迭代，SNAP（F-FNO）需 70.0 次。在非线性 Poisson 上，二者分别为 213.6 和 129.0 次。额外计算是否值得取决于具体问题。表中没有 NeDO 的同题结果。</p><p>算法 2.1 第 3–10 行先检验方向，再尝试完整步长，未通过 Armijo 条件时反复缩短步长并评估目标值。若方向不下降，候选目标值评估次数为 0。若完整步长试算后又缩短 k 次且均进行了试算，共评估 k+1 次候选目标值。正文里缩短两次的例子仅说明计数方法。论文第 20 页指出 SNAP 每次应用比 NJ-GD 多一次网络推理，第 22 页明确仅比较迭代数。表 5 的秒数是训练耗时，不能用来估算求解或回溯时间。传统步满足充分下降等假设时，SNAP 的收敛分析才适用。HINTS 的交替迭代没有此项要求。</p><div class="ll6"><a href="https://arxiv.org/pdf/2610.38790#page=5" target="_blank" rel="noopener">算法 2.1 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=7" target="_blank" rel="noopener">引理 2.8 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=21" target="_blank" rel="noopener">表 3 · 预条件对比 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=20" target="_blank" rel="noopener">单轮计算量 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=22" target="_blank" rel="noopener">计时说明 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=17" target="_blank" rel="noopener">参考解 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=22" target="_blank" rel="noopener">图 6 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=23" target="_blank" rel="noopener">表 5 ↗</a></div></article><article><div class="by6">[7]　NeDO　·　2026</div><div class="ti6"><a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener">Neural Deformable Optimizer ↗</a></div><div class="au6">Jingyu Zhou, Chenyang Zhou, Junjie Cao, Miles Macklin, Anka He Chen</div><p><b>规模与实测时间分开报告</b>　图 26 的梁约 501,000 个顶点，按每个顶点三个位置分量计算约有 150 万个坐标分量，未扣除固定端。顶点数约为最大训练服装的 41.2 倍。不同物体之间比较的是顶点规模。表 4 的双层服装时间步为 1/300 秒，5 次迭代平均 3.08 毫秒/步，按 60 Hz 显示计算有效帧率为 64.98 FPS。表 1 中，同一双层服装、相同时间步和迭代次数下，VBD 为 12.12 FPS，NeDO 的帧率是其 5.36 倍。两者每帧平均衣物与人体相交三角形对数分别为 294.18 和 0。这里比较固定迭代次数下的速度和相交统计，不代表相同残差下的加速倍数。<br><b>线搜索消融</b>　图 30 在双层服装上比较是否额外进行线搜索，指标为各时间步平均的相对残差。加线搜索初期收敛更快，约 25 轮后残差停滞。未加线搜索的最终残差约为前者的三分之一。这组实验没有用 SNAP 替换 NeDO，也没有单独测量 DAT 与线搜索的速度差。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://zhoujingyu.com/nedo.pdf#page=13">图 30 · 线搜索消融 ↗</a><a target="_blank" rel="noopener" href="https://zhoujingyu.com/nedo.pdf#page=18">表 4 · 场景计时 ↗</a></div><p>15 件单层服装与 56 段人体运动。网络用更新后的增量势能训练，不使用参考仿真轨迹。测试沿用同一套权重，隐式欧拉时间离散保持不变。</p><p>训练服装的顶点数范围为 971 到 12,146，平均 5,185。图 26 使用同一网络求解 225、约 1.1 万和约 50.1 万顶点的梁，每步 10 次迭代。2 秒时，最细网格上 NeDO 和 VBD 的梁长分别比参考解长约 12% 和 160%。这检验的是固定迭代次数下的精度，不能推出采样密度对更新完全没有影响。</p><div class="ll6"><a href="https://zhoujingyu.com/nedo.pdf#page=9" target="_blank" rel="noopener">§4.5 · 梁长偏差 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=5" target="_blank" rel="noopener">§3.2 · 联合截断 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=3" target="_blank" rel="noopener">式 1 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=5" target="_blank" rel="noopener">训练与 DAT ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=6" target="_blank" rel="noopener">§4.2 泛化 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=7" target="_blank" rel="noopener">撕裂与破碎 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=10" target="_blank" rel="noopener">图 26 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=16" target="_blank" rel="noopener">训练集 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=20" target="_blank" rel="noopener">缝合实验 ↗</a></div></article><article><div class="by6">[8]　DAT　·　2026</div><div class="ti6"><a href="https://arxiv.org/pdf/2604.15513" target="_blank" rel="noopener">Divide and Truncate: A Penetration and Inversion Free Framework for Coupled Multi-physics Systems ↗</a></div><div class="au6">Anka H. Chen, Jerry Hsu, Youssef Ayman, Miles Macklin</div><p><b>步长选择与防穿透</b>　SNAP 的 Armijo 条件检验目标值能否充分下降。该条件不检查运动路径。IPC 等方法用连续碰撞检测（CCD）计算首次碰撞时间，把安全步长作为全局上界，局部碰撞可能让所有顶点同时缩步。一个算法可以同时使用几何步长上界和 Armijo 下降检验。Planar-DAT 根据局部接触分隔平面为每个顶点分别限制运动。相对某个分隔平面，平行或远离平面的运动不受该平面限制。多处接触时仍需满足其他分隔平面的约束。DAT 不提供 Armijo 的充分下降保证。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2604.15513#page=2">§2.1 · IPC 的连续碰撞检测 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2604.15513#page=4">式 16 · 逐顶点缩放 ↗</a></div><p>Planar-DAT 对各顶点的位移做几何截断。无穿透保障以初始状态无穿透、相关运动均纳入碰撞处理等条件为前提。</p><div class="ll6"><a href="https://arxiv.org/pdf/2604.15513#page=4" target="_blank" rel="noopener">§3.3 · 式 16 ↗</a></div></article></div><div data-rg="3" hidden><div class="logic7"><b>比较范围</b>　固定权重的确定性网络，若输入完全相同，直接输出也相同。把原方程改为含新能量项的方程时，解可能改变。如果这个变化没有编码到输入里，直接预测的解仍相同。NeDO 每轮重算新方程的梯度。缝合是论文验证过的例子。</div><article><div class="by6">[5]　VINO　·　CMAME 2025</div><div class="ti6"><a href="https://doi.org/10.1016/j.cma.2025.117785" target="_blank" rel="noopener">Variational Physics-informed Neural Operator (VINO) for solving partial differential equations ↗</a></div><div class="au6">Mohammad Sadegh Eshaghi, Cosmin Anitescu, Manish Thombre, Yizheng Wang, Xiaoying Zhuang, Timon Rabczuk</div><p>§2.2.2 的 200×50 超弹性梁推理耗时约 0.07 秒。§2.2.3 的 200×200 开孔板使用背景网格，采样点数不等于扣除孔洞和边界条件后的独立自由度。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2411.06587#page=16">超弹性梁计时 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2411.06587#page=17">开孔板规模 ↗</a></div><p>图 8 的开孔板实验固定边界和载荷，用 1,000 个样本训练，在 200 个新几何上测试。位移场平均相对 L² 误差为 0.032。</p><p>§2.2.1 的梁问题显式输入分布载荷与材料场，§2.2.2 也有可变载荷算例。开孔板仅是另一种输入设定。不能由一个固定载荷算例推断 VINO 方法不能处理变载荷。</p><div class="ll6"><a href="https://arxiv.org/pdf/2411.06587#page=11" target="_blank" rel="noopener">梁 · 分布载荷与材料场 ↗</a><a href="https://arxiv.org/pdf/2411.06587#page=16" target="_blank" rel="noopener">可变载荷 ↗</a><a href="https://arxiv.org/pdf/2411.06587#page=17" target="_blank" rel="noopener">实验设置 ↗</a><a href="https://arxiv.org/pdf/2411.06587#page=18" target="_blank" rel="noopener">图 8 ↗</a></div></article><article><div class="by6">[6]　VOL　·　JMPS 2024</div><div class="ti6"><a href="https://doi.org/10.1016/j.jmps.2024.105714" target="_blank" rel="noopener">Variational operator learning: A unified paradigm marrying training neural operators and solving partial differential equations ↗</a></div><div class="au6">Tengfei Xu, Dachuan Liu, Peng Hao, Bo Wang</div><p>表 2 的 Elasticity B 在 513×513 网格上平均测试误差 1.89%。各分辨率采用相同的网络架构设置进行训练，不能据此认定同一组权重可从 33×33 直接迁移到 513×513。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2304.04234#page=13">表 2 · 分辨率 ↗</a></div><p>弹性板实验学习纤维角度场到位移场的映射。§4.4 在各自相同分辨率下测试新样本。算法 1 用传统迭代修正预测，指导训练。文中另用 5 个标签做输出分布校准。</p><p>纤维角度场是弹性板算例中选择的输入，其他实验还学习了可变热源、可变渗透系数等映射。这里讨论训练好的网络直接推理时能否响应输入之外的方程变化，不对 VOL 能选择哪些输入作限制。</p><div class="ll6"><a href="https://arxiv.org/pdf/2304.04234#page=27" target="_blank" rel="noopener">训练与实时推理 ↗</a><a href="https://arxiv.org/pdf/2304.04234#page=15" target="_blank" rel="noopener">泛化实验 ↗</a><a href="https://arxiv.org/pdf/2304.04234#page=11" target="_blank" rel="noopener">弹性板输入定义 ↗</a><a href="https://arxiv.org/pdf/2304.04234#page=17" target="_blank" rel="noopener">算法 1 ↗</a><a href="https://arxiv.org/pdf/2304.04234#page=18" target="_blank" rel="noopener">输出校准 ↗</a><a href="https://arxiv.org/pdf/2304.04234#page=23" target="_blank" rel="noopener">迭代训练 ↗</a></div></article><article><div class="by6">[7]　NeDO　·　2026</div><div class="ti6"><a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener">Neural Deformable Optimizer ↗</a></div><div class="au6">Jingyu Zhou, Chenyang Zhou, Junjie Cao, Miles Macklin, Anka He Chen</div><p><b>规模与实测时间分开报告</b>　图 26 的梁约 501,000 个顶点，按每个顶点三个位置分量计算约有 150 万个坐标分量，未扣除固定端。顶点数约为最大训练服装的 41.2 倍。不同物体之间比较的是顶点规模。表 4 的双层服装时间步为 1/300 秒，5 次迭代平均 3.08 毫秒/步，按 60 Hz 显示计算有效帧率为 64.98 FPS。表 1 中，同一双层服装、相同时间步和迭代次数下，VBD 为 12.12 FPS，NeDO 的帧率是其 5.36 倍。两者每帧平均衣物与人体相交三角形对数分别为 294.18 和 0。这里比较固定迭代次数下的速度和相交统计，不代表相同残差下的加速倍数。<br><b>线搜索消融</b>　图 30 在双层服装上比较是否额外进行线搜索，指标为各时间步平均的相对残差。加线搜索初期收敛更快，约 25 轮后残差停滞。未加线搜索的最终残差约为前者的三分之一。这组实验没有用 SNAP 替换 NeDO，也没有单独测量 DAT 与线搜索的速度差。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://zhoujingyu.com/nedo.pdf#page=13">图 30 · 线搜索消融 ↗</a><a target="_blank" rel="noopener" href="https://zhoujingyu.com/nedo.pdf#page=18">表 4 · 场景计时 ↗</a></div><p>15 件单层服装与 56 段人体运动。网络用更新后的增量势能训练，不使用参考仿真轨迹。测试沿用同一套权重，隐式欧拉时间离散保持不变。图 5b 与 §4.2 报告了在测试时新增缝合能的结果。</p><p>训练服装的顶点数范围为 971 到 12,146，平均 5,185。图 26 使用同一网络求解 225、约 1.1 万和约 50.1 万顶点的梁，每步 10 次迭代。2 秒时，最细网格上 NeDO 和 VBD 的梁长分别比参考解长约 12% 和 160%。这检验的是固定迭代次数下的精度，不能推出采样密度对更新完全没有影响。</p><div class="ll6"><a href="https://zhoujingyu.com/nedo.pdf#page=9" target="_blank" rel="noopener">§4.5 · 梁长偏差 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=5" target="_blank" rel="noopener">§3.2 · 联合截断 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=3" target="_blank" rel="noopener">式 1 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=5" target="_blank" rel="noopener">训练与 DAT ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=6" target="_blank" rel="noopener">§4.2 泛化 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=7" target="_blank" rel="noopener">撕裂与破碎 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=10" target="_blank" rel="noopener">图 26 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=16" target="_blank" rel="noopener">训练集 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=20" target="_blank" rel="noopener">缝合实验 ↗</a></div></article></div><div data-rg="4" hidden><article><div class="by6">[1]　Metamizer　·　ICLR 2025</div><div class="ti6"><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/911dd89c81efc624c4e1c39381179505-Paper-Conference.pdf" target="_blank" rel="noopener">Metamizer: A Versatile Neural Optimizer for Fast and Accurate Physics Simulations ↗</a></div><div class="au6">Nils Wandel, Stefan Schulz, Reinhard Klein</div><p><b>规模与时间</b>　图 18 的 400×400 拉普拉斯算例中，Metamizer 在 0.22 秒后损失达到 6.22 × 10⁻³²。这是单独训练的高分辨率模型。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://openreview.net/attachment?id=60TXv9Xif5&name=pdf#page=18">图 18 · 400×400 计时 ↗</a></div><p>第 5–6 页说明多种方程并行训练、共用一套权重。§5.2.3 的布料算例使用规则质点弹簧网格。第 10 页把支持自碰撞、扩展到图网络列为未来工作。论文没有撕裂实验，无法据此评价断裂后的精度或稳定性。附录的 400×400 拉普拉斯实验另训了网络。训练代码把四类样本合并更新同一模型，DatasetPoisson 默认训练源项为零，即拉普拉斯方程。</p><p>FNOpt §4 用布料数据单独重训 Metamizer，区别于 Metamizer 原论文的多任务模型。表 1 的 100×100 栏有 4 个数值、11 个空缺。正文说明一条序列在 100×100 时发散，不能据表把所有空缺都算作发散。</p><div class="ll6"><a href="https://arxiv.org/pdf/2512.05762#page=4" target="_blank" rel="noopener">FNOpt · 基线设置 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=6" target="_blank" rel="noopener">表 1 · 分辨率测试 ↗</a><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/911dd89c81efc624c4e1c39381179505-Paper-Conference.pdf#page=5" target="_blank" rel="noopener">联合训练 ↗</a><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/911dd89c81efc624c4e1c39381179505-Paper-Conference.pdf#page=10" target="_blank" rel="noopener">原文局限 ↗</a><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/911dd89c81efc624c4e1c39381179505-Paper-Conference.pdf#page=16" target="_blank" rel="noopener">另训模型 ↗</a><a href="https://github.com/wandeln/Metamizer/blob/f1f7166f0c385ac6f80abc28ca6cc83fc4521c36/train.py#L46-L130" target="_blank" rel="noopener">训练代码 ↗</a><a href="https://github.com/wandeln/Metamizer/blob/f1f7166f0c385ac6f80abc28ca6cc83fc4521c36/dataset_utils.py#L50-L111" target="_blank" rel="noopener">批次合并 ↗</a><a href="https://github.com/wandeln/Metamizer/blob/f1f7166f0c385ac6f80abc28ca6cc83fc4521c36/dataset_poisson.py#L82-L97" target="_blank" rel="noopener">训练源项 f = 0 ↗</a></div></article><article><div class="by6">[2]　FNOpt　·　WACV 2026</div><div class="ti6"><a href="https://arxiv.org/pdf/2512.05762" target="_blank" rel="noopener">FNOpt: Resolution-Agnostic, Self-Supervised Cloth Simulation using Meta-Optimization with Fourier Neural Operators ↗</a></div><div class="au6">Ruochen Chen, Thuy Tran, Shaifali Parashar</div><p>§3.1 使用 FNO。加密后，布料在参数域仍能按行列排成规则数组，二维快速傅里叶变换（FFT）可沿两轴计算。一般三角网格只给出顶点及连接关系，直接把顶点编号排成矩阵并不能保留这种关系。作者在第 8 页明确将任意拓扑列为未来工作。表 5 统计排斥损失超阈值的帧数，无法据此保证无穿透。</p><p>仅在 32×32 上训练，最大实测网格为 100×100，顶点数从 1,024 增至 10,000，约为训练时的 9.77 倍。图 9 的非正方形网格最长边也只有 100 个顶点。论文没有验证更大规模，无法推断算法的极限。表 7 报告 32×32、64×64、100×100 三档平均 Chamfer 距离（×10³，越小越好）。每步 5 次迭代分别为 9.8、20.5、34.8，10 次为 6.7、4.8、4.7。100×100 时，迭代从 5 次增至 10 次，耗时从 32.4 增至 61.7 ms/帧。该实验说明细网格对迭代预算敏感。</p><p>§3.4 推理时可免重训增加顶点排斥项。该项属于软惩罚。减小排斥损失并不要求每次更新都满足无穿透约束。</p><div class="ll6"><a href="https://arxiv.org/pdf/2512.05762#page=4" target="_blank" rel="noopener">§3.4 · 排斥项 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=6" target="_blank" rel="noopener">表 1 · 泛化 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=15" target="_blank" rel="noopener">表 7 · 迭代与误差 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=11" target="_blank" rel="noopener">图 9 · 矩形网格 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=5" target="_blank" rel="noopener">跨分辨率 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=8" target="_blank" rel="noopener">适用限制 ↗</a><a href="https://arxiv.org/pdf/2512.05762#page=14" target="_blank" rel="noopener">表 5 ↗</a><a href="https://www.jmlr.org/papers/v24/23-0064.html" target="_blank" rel="noopener">Li 等 · Geo-FNO · JMLR 2023 · 不规则域映射 ↗</a></div></article><article><div class="by6">[3]　HINTS　·　Nature Machine Intelligence 2024</div><div class="ti6"><a href="https://doi.org/10.1038/s42256-024-00910-x" target="_blank" rel="noopener">Blending neural operators and relaxation methods in PDE numerical solvers ↗</a></div><div class="au6">Enrui Zhang, Adar Kahana, Alena Kopaničáková, Eli Turkel, Rishikesh Ranade, Jay Pathak, George Em Karniadakis</div><p><b>三维大规模求解的分工</b>　F-GMRES 负责外层迭代，五层多重网格用粗细网格之间的修正来预处理线性系统。HINTS-Jacobi 在各层交替使用 Jacobi 和 DeepONet，主要分别消减高频和低频误差。<br><b>网络的贡献</b>　图 5b 在二维 Helmholtz 算例上比较传统松弛与混合松弛。前者发散，后者约 3 个 V 循环收敛。图 6 在三维空心圆柱上对比 HINTS-MG 和默认 HYPRE AMG，未固定其余部件单独移除 DeepONet。最高分辨率 4,462,368 自由度、波数约 6 时，两条曲线末端约为 290 秒和 700 秒。两套方案都能解到同样的规模。判断规模扩展主要由经典框架支撑，依据是两者的共同结构和求解结果。约 700 秒与 290 秒的差异反映两套完整预条件器的差别，无法从图 6 分离出 DeepONet 单独贡献的加速倍数。<br>补充材料 S3.3 指出，该实现的大部分耗时来自把非结构网格上的残差插值到网络输入网格。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2208.13273#page=10">图 5 · 文字分析 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2208.13273#page=12">图 5 · 混合松弛 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2208.13273#page=14">图 6 · 三维计时 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2208.13273#page=15">§2.5.2 · 预条件器 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2208.13273#page=36">S3.3 · 耗时来源 ↗</a></div><div class="mesh9"><svg viewBox="0 0 128 128" role="img" aria-label="单位正方形去掉右上四分之一，余下的 L 形区域划分为三角形"><path d="M4 4h20v20h-20z M4 24l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 24h20v20h-20z M4 44l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 44h20v20h-20z M4 64l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 64h20v20h-20z M4 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 84h20v20h-20z M4 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 104h20v20h-20z M4 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 4h20v20h-20z M24 24l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 24h20v20h-20z M24 44l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 44h20v20h-20z M24 64l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 64h20v20h-20z M24 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 84h20v20h-20z M24 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M24 104h20v20h-20z M24 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 4h20v20h-20z M44 24l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 24h20v20h-20z M44 44l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 44h20v20h-20z M44 64l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 64h20v20h-20z M44 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 84h20v20h-20z M44 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M44 104h20v20h-20z M44 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M64 64h20v20h-20z M64 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M64 84h20v20h-20z M64 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M64 104h20v20h-20z M64 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M84 64h20v20h-20z M84 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M84 84h20v20h-20z M84 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M84 104h20v20h-20z M84 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M104 64h20v20h-20z M104 84l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M104 84h20v20h-20z M104 104l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M104 104h20v20h-20z M104 124l20 -20" fill="#e6f3fc" stroke="#6891bb" stroke-width=".8"/><path d="M4 4H64V64H124V124H4Z" fill="none" stroke="#174b82" stroke-width="2"/><path d="M64 4H124V64" stroke="#91a0b4" stroke-dasharray="4 3" fill="none"/></svg><div><b>二维 Poisson 方程的网格迁移实验</b>　把正方形右上角的四分之一去掉，余下的 L 形区域划分成三角形，用有限元求解。DeepONet 在均匀网格上训练，求解时每 14 次 Jacobi 更新配合 1 次网络修正。左图是区域划分示意。</div></div><p>另一个一维 Poisson 实验比较 100 个算例。按每次迭代的残差下降速率衡量，最优网络调用占比从 1/16 到 1/6 不等，平均约 1/12。这个比例并非实际耗时占比。</p><div class="ll6"><a href="https://arxiv.org/pdf/2208.13273#page=6" target="_blank" rel="noopener">配对训练 ↗</a><a href="https://arxiv.org/pdf/2208.13273#page=11" target="_blank" rel="noopener">图 4 ↗</a><a href="https://arxiv.org/pdf/2208.13273#page=13" target="_blank" rel="noopener">泛化范围 ↗</a><a href="https://arxiv.org/pdf/2208.13273#page=32" target="_blank" rel="noopener">调用频率 · 补充材料 S3.1 ↗</a></div></article><article><div class="by6">[4]　SNAP　·　arXiv:2610.38790 · 2026</div><div class="ti6"><a href="https://arxiv.org/pdf/2610.38790" target="_blank" rel="noopener">Safeguarded Neurally-Accelerated Preconditioning (SNAP) framework for Nonlinear Optimization ↗</a></div><div class="au6">Youngkyu Lee, George Em Karniadakis, Alena Kopaničáková</div><p>图 6 用 SNAP 为 N-GMRES 做预条件。依据横坐标刻度读取，最大横坐标约 241，每个方向有约 241 个未知数，故总数约 58,081。纵坐标是迭代数。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2610.38790#page=22">图 6 · 分辨率 ↗</a></div><p>算法 2.1 先执行传统优化步。六类问题分别报告训练结果，参考解由带线搜索的牛顿法计算。图 6 测试非线性 Poisson 问题的网格加密。表 3 比较 N-GMRES 的不同预条件器。在非线性 Helmholtz 问题上，NJ-GD 平均需 56.2 次外迭代，SNAP（F-FNO）需 70.0 次。在非线性 Poisson 上，二者分别为 213.6 和 129.0 次。额外计算是否值得取决于具体问题。表中没有 NeDO 的同题结果。</p><p>算法 2.1 第 3–10 行先检验方向，再尝试完整步长，未通过 Armijo 条件时反复缩短步长并评估目标值。若方向不下降，候选目标值评估次数为 0。若完整步长试算后又缩短 k 次且均进行了试算，共评估 k+1 次候选目标值。正文里缩短两次的例子仅说明计数方法。论文第 20 页指出 SNAP 每次应用比 NJ-GD 多一次网络推理，第 22 页明确仅比较迭代数。表 5 的秒数是训练耗时，不能用来估算求解或回溯时间。传统步满足充分下降等假设时，SNAP 的收敛分析才适用。HINTS 的交替迭代没有此项要求。</p><div class="ll6"><a href="https://arxiv.org/pdf/2610.38790#page=5" target="_blank" rel="noopener">算法 2.1 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=7" target="_blank" rel="noopener">引理 2.8 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=21" target="_blank" rel="noopener">表 3 · 预条件对比 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=20" target="_blank" rel="noopener">单轮计算量 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=22" target="_blank" rel="noopener">计时说明 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=17" target="_blank" rel="noopener">参考解 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=22" target="_blank" rel="noopener">图 6 ↗</a><a href="https://arxiv.org/pdf/2610.38790#page=23" target="_blank" rel="noopener">表 5 ↗</a></div></article><article><div class="by6">[5]　VINO　·　CMAME 2025</div><div class="ti6"><a href="https://doi.org/10.1016/j.cma.2025.117785" target="_blank" rel="noopener">Variational Physics-informed Neural Operator (VINO) for solving partial differential equations ↗</a></div><div class="au6">Mohammad Sadegh Eshaghi, Cosmin Anitescu, Manish Thombre, Yizheng Wang, Xiaoying Zhuang, Timon Rabczuk</div><p>§2.2.2 的 200×50 超弹性梁推理耗时约 0.07 秒。§2.2.3 的 200×200 开孔板使用背景网格，采样点数不等于扣除孔洞和边界条件后的独立自由度。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2411.06587#page=16">超弹性梁计时 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2411.06587#page=17">开孔板规模 ↗</a></div><p>图 8 的开孔板实验固定边界和载荷，用 1,000 个样本训练，在 200 个新几何上测试。位移场平均相对 L² 误差为 0.032。</p><p>§2.2.1 的梁问题显式输入分布载荷与材料场，§2.2.2 也有可变载荷算例。开孔板仅是另一种输入设定。不能由一个固定载荷算例推断 VINO 方法不能处理变载荷。</p><div class="ll6"><a href="https://arxiv.org/pdf/2411.06587#page=11" target="_blank" rel="noopener">梁 · 分布载荷与材料场 ↗</a><a href="https://arxiv.org/pdf/2411.06587#page=16" target="_blank" rel="noopener">可变载荷 ↗</a><a href="https://arxiv.org/pdf/2411.06587#page=17" target="_blank" rel="noopener">实验设置 ↗</a><a href="https://arxiv.org/pdf/2411.06587#page=18" target="_blank" rel="noopener">图 8 ↗</a></div></article><article><div class="by6">[6]　VOL　·　JMPS 2024</div><div class="ti6"><a href="https://doi.org/10.1016/j.jmps.2024.105714" target="_blank" rel="noopener">Variational operator learning: A unified paradigm marrying training neural operators and solving partial differential equations ↗</a></div><div class="au6">Tengfei Xu, Dachuan Liu, Peng Hao, Bo Wang</div><p>表 2 的 Elasticity B 在 513×513 网格上平均测试误差 1.89%。各分辨率采用相同的网络架构设置进行训练，不能据此认定同一组权重可从 33×33 直接迁移到 513×513。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2304.04234#page=13">表 2 · 分辨率 ↗</a></div><p>弹性板实验学习纤维角度场到位移场的映射。§4.4 在各自相同分辨率下测试新样本。算法 1 用传统迭代修正预测，指导训练。文中另用 5 个标签做输出分布校准。</p><p>纤维角度场是弹性板算例中选择的输入，其他实验还学习了可变热源、可变渗透系数等映射。这里讨论训练好的网络直接推理时能否响应输入之外的方程变化，不对 VOL 能选择哪些输入作限制。</p><div class="ll6"><a href="https://arxiv.org/pdf/2304.04234#page=27" target="_blank" rel="noopener">训练与实时推理 ↗</a><a href="https://arxiv.org/pdf/2304.04234#page=15" target="_blank" rel="noopener">泛化实验 ↗</a><a href="https://arxiv.org/pdf/2304.04234#page=11" target="_blank" rel="noopener">弹性板输入定义 ↗</a><a href="https://arxiv.org/pdf/2304.04234#page=17" target="_blank" rel="noopener">算法 1 ↗</a><a href="https://arxiv.org/pdf/2304.04234#page=18" target="_blank" rel="noopener">输出校准 ↗</a><a href="https://arxiv.org/pdf/2304.04234#page=23" target="_blank" rel="noopener">迭代训练 ↗</a></div></article><article><div class="by6">[7]　NeDO　·　2026</div><div class="ti6"><a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener">Neural Deformable Optimizer ↗</a></div><div class="au6">Jingyu Zhou, Chenyang Zhou, Junjie Cao, Miles Macklin, Anka He Chen</div><p><b>规模与实测时间分开报告</b>　图 26 的梁约 501,000 个顶点，按每个顶点三个位置分量计算约有 150 万个坐标分量，未扣除固定端。顶点数约为最大训练服装的 41.2 倍。不同物体之间比较的是顶点规模。表 4 的双层服装时间步为 1/300 秒，5 次迭代平均 3.08 毫秒/步，按 60 Hz 显示计算有效帧率为 64.98 FPS。表 1 中，同一双层服装、相同时间步和迭代次数下，VBD 为 12.12 FPS，NeDO 的帧率是其 5.36 倍。两者每帧平均衣物与人体相交三角形对数分别为 294.18 和 0。这里比较固定迭代次数下的速度和相交统计，不代表相同残差下的加速倍数。<br><b>线搜索消融</b>　图 30 在双层服装上比较是否额外进行线搜索，指标为各时间步平均的相对残差。加线搜索初期收敛更快，约 25 轮后残差停滞。未加线搜索的最终残差约为前者的三分之一。这组实验没有用 SNAP 替换 NeDO，也没有单独测量 DAT 与线搜索的速度差。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://zhoujingyu.com/nedo.pdf#page=13">图 30 · 线搜索消融 ↗</a><a target="_blank" rel="noopener" href="https://zhoujingyu.com/nedo.pdf#page=18">表 4 · 场景计时 ↗</a></div><p>15 件单层服装与 56 段人体运动。网络用更新后的增量势能训练，不使用参考仿真轨迹。测试沿用同一套权重，隐式欧拉时间离散保持不变。表 1 与表 4 报告双层服装实验。步长 1/300 秒，5 次迭代，有效帧率 64.98 FPS。45,400 是三角形数。三类相交三角形对的每帧平均数均为 0，论文未列每轮活跃接触对数。霹雳舞序列每步 5 次迭代会锁死，20 次时完成。图 11–12 展示 23,987 个顶点的布料撕裂和 39,070 个四面体的玻璃杯破碎。</p><p>训练服装的顶点数范围为 971 到 12,146，平均 5,185。图 26 使用同一网络求解 225、约 1.1 万和约 50.1 万顶点的梁，每步 10 次迭代。2 秒时，最细网格上 NeDO 和 VBD 的梁长分别比参考解长约 12% 和 160%。这检验的是固定迭代次数下的精度，不能推出采样密度对更新完全没有影响。</p><div class="ll6"><a href="https://zhoujingyu.com/nedo.pdf#page=9" target="_blank" rel="noopener">§4.5 · 梁长偏差 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=5" target="_blank" rel="noopener">§3.2 · 联合截断 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=3" target="_blank" rel="noopener">式 1 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=5" target="_blank" rel="noopener">训练与 DAT ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=9" target="_blank" rel="noopener">表 1 · 相交统计 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=18" target="_blank" rel="noopener">表 4 · 规模与帧率 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=6" target="_blank" rel="noopener">§4.2 泛化 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=7" target="_blank" rel="noopener">撕裂与破碎 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=10" target="_blank" rel="noopener">图 26 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=16" target="_blank" rel="noopener">训练集 ↗</a><a href="https://zhoujingyu.com/nedo.pdf#page=20" target="_blank" rel="noopener">缝合实验 ↗</a></div></article><article><div class="by6">[8]　DAT　·　2026</div><div class="ti6"><a href="https://arxiv.org/pdf/2604.15513" target="_blank" rel="noopener">Divide and Truncate: A Penetration and Inversion Free Framework for Coupled Multi-physics Systems ↗</a></div><div class="au6">Anka H. Chen, Jerry Hsu, Youssef Ayman, Miles Macklin</div><p><b>步长选择与防穿透</b>　SNAP 的 Armijo 条件检验目标值能否充分下降。该条件不检查运动路径。IPC 等方法用连续碰撞检测（CCD）计算首次碰撞时间，把安全步长作为全局上界，局部碰撞可能让所有顶点同时缩步。一个算法可以同时使用几何步长上界和 Armijo 下降检验。Planar-DAT 根据局部接触分隔平面为每个顶点分别限制运动。相对某个分隔平面，平行或远离平面的运动不受该平面限制。多处接触时仍需满足其他分隔平面的约束。DAT 不提供 Armijo 的充分下降保证。</p><div class="ll6"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2604.15513#page=2">§2.1 · IPC 的连续碰撞检测 ↗</a><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2604.15513#page=4">式 16 · 逐顶点缩放 ↗</a></div><p>Planar-DAT 对各顶点的位移做几何截断。无穿透保障以初始状态无穿透、相关运动均纳入碰撞处理等条件为前提。</p><div class="ll6"><a href="https://arxiv.org/pdf/2604.15513#page=4" target="_blank" rel="noopener">§3.3 · 式 16 ↗</a></div></article></div></dialog>
+<script>function openRef6(j){const box=document.querySelector('#refbox6');document.querySelector('#rht6').textContent='A-P'+(19+j)+'　'+['神经优化器','混合神经求解器','变分神经算子','规模与计算效率','创新总结'][j-1]+'　·　参考文献与证据';box.querySelectorAll('[data-rg]').forEach(d=>d.hidden=Number(d.dataset.rg)!==(j===5?4:j));box.showModal();box.scrollTop=0}
+document.querySelector('#refbox6').addEventListener('click',e=>{if(e.target.id==='refbox6')e.target.close()})</script></html>
