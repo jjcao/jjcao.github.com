@@ -1015,7 +1015,7 @@ section.deriv{font-size:min(1.43vw,2.53vh);line-height:1.52;color:#334663}
 <section class="rel5 plain sum8" data-title="NeDO 的独特贡献 · 解耦、神经迭代与几何保障" data-topic="创新总结" data-idx="5">
 <small class="kicker"><b>附录总结</b><span>NeDO 的独特贡献</span></small>
 <h2>NeDO 通过梯度解耦，<em>跨物理模型复用迭代规则</em></h2>
-<div class="summaryLead8">换模型后，HINTS 和 SNAP 学到的修正可能失效。VINO 和 VOL 若输入不变，预测的解也不会变。NeDO 在网络外按新模型计算梯度，让同一网络响应新的物理机制。</div>
+<div class="summaryLead8">HINTS 和 SNAP 的神经修正依赖特定物理方程，VINO 和 VOL 学习特定物理模型下的解映射。这两种依赖都限制了跨模型泛化。NeDO 在网络外按新模型重算梯度，沿用同一套迭代规则。</div>
 <div class="pipeline8">
 <div class="p8 purple8"><div class="stage8">01　物理建模、时间离散与求解解耦</div><strong>从服装到软体，沿用同一网络</strong>
 <div class="explain8">物理模型和时间离散决定求解目标。加入缝合能后，缝合力通过梯度参与更新，无需增加输入通道。<b>从单层服装迁移到塑性薄片和四面体软体，无需重训。</b></div>
