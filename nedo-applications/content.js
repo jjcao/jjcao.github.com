@@ -95,9 +95,9 @@ window.DECK_DATA = {
         "🔵 A 工业与工程｜比较更多结构、材料与工况，缩短设计计算等待。",
         "🟢 B 生命科学与医学｜加速生命科学探索与医学研发，为机制研究与方案探索提供计算支持。",
         "🟣 C Physical AI 与机器人｜更快运行训练与测试场景，比较更多操作策略。",
-        "🟠 D 数字内容与互动体验｜加快效果预览与制作，拓展实时互动体验。"
+        "🟠 D 数字内容与互动体验｜服装设计与试穿、游戏角色与数字人创作、实时浏览器交互。"
       ],
-      "notes": "这四个领域是整场分享的总览。工业关注设计比较，生命科学与医学关注生物体系的计算研究与医学研发，机器人关注训练和测试，数字内容关注制作与实时互动。生命科学与医学不只包含力学问题：团队已开始蛋白质相关研究，但目前暂无可展示的实验数据；具体任务尚未在本次交流中展开。组织与器械交互是其中一个医学应用方向。后面区分已有演示、已启动的研究探索，以及希望合作研究的应用设想。",
+      "notes": "这四个领域是整场分享的总览。工业关注设计比较，生命科学与医学关注生物体系的计算研究与医学研发，机器人关注训练和测试，数字内容关注制作与实时互动。生命科学与医学不只包含力学问题：团队已开始蛋白质相关研究，但目前暂无可展示的实验数据；具体任务尚未在本次交流中展开。组织与器械交互是其中一个医学应用方向。后面区分已有演示、已启动的研究探索，以及希望合作研究的应用设想。 数字内容方向按服装试穿、数字人创作、浏览器交互三层组织：联合建模页说明技术能力，FashionCraft 说明行业设计工作流，Humanoit 说明完整产品接入。",
       "sources": [
         {
           "url": "https://zhoujingyu.com/nedo/",
@@ -329,34 +329,26 @@ window.DECK_DATA = {
     {
       "id": 6,
       "section": "D / 数字内容与互动体验",
-      "title": "游戏与内容创作：生成、物理与网页",
-      "subtitle": "把生成工具与物理计算，接入同一个创作流程",
+      "title": "数字人创作：从静态角色到可交互数字人",
+      "subtitle": "NeDO 作为服装物理模块，接入完整的数字人创作工具链",
       "visible": [
-        "Majid Manzarpour：角色动态组合演示。",
-        "作者列出的组合：Gemini 4 Neon、Tripo 3.5、NeDO、Three.js。",
-        "更多社区实践：游戏引擎接入、Blender 工具集成。"
+        "人体与面部编辑：角色外观、表情、头发及动作。",
+        "服装与物理表现：NeDO 提供服装仿真，接入人体 Rig。",
+        "数字内容产品化：游戏角色、虚拟主播、数字演艺及品牌内容。"
       ],
-      "notes": "主画面为 Majid Manzarpour 于 2026-12-08 发布的原帖视频，时长约 17.7 秒。作者列出的组合为 Gemini 4 Neon + Tripo 3.5 + NeDO + Three.js；画面展示角色动作和衣物响应。原帖未交代各组件的完整分工、训练方式和独立性能数据，因此本页将其表述为社区组合演示，不把全部角色动作或视觉效果归因于 NeDO。面向游戏与内容创作者的讨论点是：生成工具和物理计算可以组成更丰富的制作流程。右下保留此前的 Kingdom of France 开发者接入原帖与 Blender 插件入口，作为工具生态的补充证据；它们不与角色主视频共用一组性能结论。",
+      "notes": "主画面改为 Avetis Zakharyan 于 2026-12-16 发布的开源 Humanoit 演示（GitHub README 提供原始 1:16 MP4，含原声）。Humanoit 是整合人体和面部编辑、头发、服装、动画、语音到表情、肌肉表现等功能的开源数字人编辑器。作者明确称其中衣物模拟采用 NVIDIA NeDO，并与人体 rig 集成；不能把面部动画、音乐、肌肉效果或整体渲染全部归功于 NeDO。浏览器编辑器另需下载资源及 Companion；不将本视频解释为无依赖的纯浏览器高保真求解测速。原 Majid 组合演示从主画面撤下；游戏引擎与 Blender 插件仍是补充入口。对行业交流重点：NeDO 已能作为独立物理模块进入完整数字人产品工作流，游戏、数字演艺、虚拟主播等为潜在应用方向，不宣称这些都已商业验证。",
       "sources": [
         {
-          "url": "https://x.com/majidmanzarpour/status/2130103704715976996",
-          "title": "Majid Manzarpour：Gemini 4 Neon + Tripo 3.5 + NeDO + Three.js（原帖）"
+          "url": "https://x.com/azakhary/status/2133222828396724334",
+          "title": "Avetis Zakharyan：Humanoit 系统及 NeDO 接入原帖"
         },
         {
-          "url": "https://zhoujingyu.com/nedo/",
-          "title": "NeDO 官方主页：社区案例收录"
+          "url": "https://github.com/azakhary/humanoit",
+          "title": "Humanoit 开源仓库、原始演示和工作流"
         },
         {
-          "url": "https://x.com/KingdomFRGame/status/2130001182936416703",
-          "title": "Kingdom of France：游戏引擎接入原帖"
-        },
-        {
-          "url": "https://x.com/hyungjin_luke/status/2129949712304468219",
-          "title": "Blender 插件作者原帖"
-        },
-        {
-          "url": "https://github.com/LUKE-hyungjin/newton-blender",
-          "title": "Blender 社区插件代码"
+          "url": "https://video.twimg.com/amplify_video/2133211746189922305/vid/avc1/1920x1080/_6E1hlqokYXMovEn.mp4",
+          "title": "Humanoit 原视频 1:16（含音频）"
         }
       ],
       "evidence": "community"
