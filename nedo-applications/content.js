@@ -395,14 +395,15 @@ window.DECK_DATA = {
     {
       "id": 21,
       "section": "D / 数字内容与互动体验",
-      "title": "服装设计：打样前，先看哪里要改",
-      "subtitle": "据凌迪访谈，户外品牌 Eventyrsport 在打样前用 Style3D 核对版型。下方是另一款工具 FashionCraft 的演示。",
+      "title": "服装设计：从选面料到看样衣",
+      "subtitle": "面料厂帮客户选布，品牌方提前改版，代工厂向买家展示更多款式。",
       "visible": [
-        "改纸样",
-        "看动态",
-        "核对实样"
+        "海天材料：近 700 种面料入库",
+        "Eventyrsport：2–3 轮虚拟改版",
+        "Kashion：每年约 1 万款数字设计",
+        "FashionCraft：动态试穿"
       ],
-      "notes": "据凌迪科技访谈，丹麦户外品牌 Eventyrsport 用供应商的 DXF 纸样在 Style3D 中验证版型，在制作实物样衣之前检查合身度。这里播放的是独立开发者的 FashionCraft 演示。可与品牌方用同一批版型试做，记录首轮改版时间和实物打样次数。",
+      "notes": "海天材料为近 700 种面料建档，每种面料都有二维码。依次点击实物布样、手机展厅、成衣预览，展示客户如何选布。品牌方可以在实物打样前修改版型，代工厂可以把数字款式展示给不同买家。前三个案例的配图和数据来自 Style3D 对应客户案例，展示客户的业务流程。第四项为独立开发者将 NeDO 接入 FashionCraft 的视频。",
       "sources": [
         {
           "url": "https://x.com/PdaU3yaeE56Xce3/status/2129689958441275834",
@@ -415,9 +416,21 @@ window.DECK_DATA = {
         {
           "title": "Z Potentials 对话凌迪科技 · 虚拟样衣与机器人训练",
           "url": "https://zhuanlan.zhihu.com/p/2041209740928225692"
+        },
+        {
+          "title": "海天材料 · 数字面料库",
+          "url": "https://www.style3d.com/case-studies/htt-corporation-client-engagement/"
+        },
+        {
+          "title": "Eventyrsport · 打样",
+          "url": "https://www.style3d.com/case-studies/eventyrsport-3d-appeal-workflow/"
+        },
+        {
+          "title": "Kashion · 数字款式展示",
+          "url": "https://www.style3d.com/case-studies/kashion-turning-ai-3d-business-value/"
         }
       ],
-      "evidence": "community"
+      "evidence": "fashion"
     },
     {
       "id": 22,
@@ -580,15 +593,15 @@ window.DECK_DATA = {
     {
       "id": 14,
       "section": "合作",
-      "title": "一起从一个真实问题开始",
-      "subtitle": "科研资助 · 企业横向 · 工程合作",
+      "title": "NeDO 的合作机会：把求解能力接入现有工具",
+      "subtitle": "我们希望与产业伙伴分工合作，避免同质化竞争。已有产品继续服务客户，NeDO 专注求解。",
       "visible": [
-        "科研资助：通用求解、物理拓展与轻量部署",
-        "企业横向：真实任务、数据与可比较原型",
-        "工程伙伴：接入工具、产品与设备",
-        "合作起点：问题、算例、结果指标"
+        "真实计算问题",
+        "科研资助",
+        "企业横向",
+        "工程合作"
       ],
-      "notes": "我们希望以真实问题为起点开展合作。科研资助可以支持通用求解、物理任务拓展和轻量部署；企业横向可以围绕一个具体产品任务共建原型；工程伙伴可以帮助接入已有工具和设备。若能明确一个问题、一份算例和一项结果指标，就可以把交流推进为具体合作。 例如，服装团队提供版型和样衣记录，机器人团队提供动作与真机测试条件。先核对接触误差，再看改版轮次或真机任务成功率。",
+      "notes": "我们希望在求解器层面与已有工具和平台互补，避免同质化竞争。合作可以从行业伙伴提出的具体问题出发，选取有代表性的算例，在同一硬件和精度要求下比较用时，再看是否适合接入现有流程。",
       "sources": [
         {
           "url": "https://faculty.dlut.edu.cn/jjcao/zh_CN/index.htm",
