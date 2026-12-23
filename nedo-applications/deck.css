@@ -73,3 +73,14 @@
 .humanoit-layout .creator-more{padding-top:.7cqw}
 .humanoit-layout .video-label{font-size:.88cqw}
 @media(max-width:700px) and (orientation:portrait){.humanoit-layout{grid-template-columns:1fr;gap:24px}.humanoit-layout .creator-copy{gap:17px}.humanoit-layout .creator-claim{font-size:27px}.humanoit-points{gap:10px;padding-left:14px}.humanoit-points b{font-size:17px}.humanoit-points strong{font-size:22px}.creator-note{font-size:13px;line-height:1.7;padding-top:12px}.humanoit-layout .video-label{font-size:11px;flex-wrap:wrap}}
+
+/* Visible first-party playback controls for externally hosted Humanoit clip. */
+.humanoit-player{position:relative;background:#0b1526}
+.humanoit-player video{width:100%;height:100%;object-fit:contain}
+.humanoit-launch{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1cqw;background:linear-gradient(180deg,#0d2030aa,#071625db);color:#fff;text-align:center;padding:2cqw;pointer-events:none}
+.humanoit-launch>*{pointer-events:auto}
+.humanoit-launch .launch-button{border:0;background:#f7fafb;color:#0e2741;font-size:1.45cqw;font-weight:750;border-radius:999px;padding:1cqw 2cqw;cursor:pointer}
+.humanoit-launch span{font-size:1cqw;line-height:1.6}
+.humanoit-launch a{color:#fff;text-decoration:underline;font-size:1.04cqw}
+.humanoit-player.is-playing .humanoit-launch{display:none}
+@media(max-width:700px) and (orientation:portrait){.humanoit-launch{gap:12px;padding:16px}.humanoit-launch .launch-button{font-size:16px;padding:12px 20px}.humanoit-launch span,.humanoit-launch a{font-size:12px}}
