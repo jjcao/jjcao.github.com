@@ -302,29 +302,38 @@ window.DECK_DATA = {
     },
     {
       "id": 20,
-      "section": "NeDO 的意义",
-      "title": "两层意义：求解范式与应用普及",
-      "subtitle": "学习如何求解物理，让高保真仿真触手可及",
+      "section": "团队实测",
+      "title": "布料扭转与双层服装：耗时和穿插",
+      "subtitle": "在 A40 上，NeDO 比 SolverStyle3D 少用 37%–59% 的时间。相交步数按类型分别统计。",
       "visible": [
-        "求解范式：学习如何求解物理，而非一次性预测状态。",
-        "应用普及：小模型、低训练成本，以及多种硬件、框架和应用生态。"
+        "布料扭转",
+        "双层服装",
+        "总用时与相交步数"
       ],
-      "notes": "本页直接使用团队在本次讨论中提供的原图，接在训练与测试规模对比之后。先讲左侧的求解范式：由物理模型定义问题，以梯度为接口，用神经网络反复更新求解状态，并结合数值约束。再讲右侧的应用普及：约 110K 参数、48 分 47 秒单卡训练、无需教师仿真数据，以及硬件、框架和应用生态的扩展。图中的 45K 三角形快于实时对应论文服装案例；网页 v2 交互示例的训练版本另见前页备注。图中平台与应用标志保留团队原图表述。",
+      "notes": "先看扭转，再切到双层服装。左半屏每步迭代 5 次，右半屏 10 次。表内为检出相交的时间步数，同一步可能出现多类相交。双层服装中，两种方法都记录到衣物与人体相交。扭转仅统计布料自交。\n\n本组 Trial A 在 A40 上以 FP32、300 Hz 运行，SolverStyle3D 每轮外迭代含 10 次 PCG。相同外迭代数不代表相同工作量或精度。预热后计时含 GPU 轨迹记录，排除编译、相交统计和渲染。节时比例按两种实现总用时之差除以 SolverStyle3D 总用时计算。未对照实物测量，结果仅描述本次实现与设置。 录像未列明 SolverStyle3D 的版本，无法据此评价报道中的新版刚柔耦合功能或完整机器人平台。\n\n补充指标（按 NeDO 参考能量，以 30 Hz 采样的 RMS 力，单位 mN，依次为 SolverStyle3D / NeDO）：扭转 5 次 619.215 / 235.536，10 次 630.775 / 169.983。双层服装 5 次 281.334 / 50.294，10 次 203.564 / 20.651。该指标依赖参考能量，不能视为与真实物体之间的误差。",
       "sources": [
         {
-          "url": "assets/nedo-significance.webp",
-          "title": "用户提供的原图：Paradigm Shift / Democratization"
+          "title": "扭转 · 原始实验视频",
+          "url": "assets/Fig13-Style3D-Standalone.mp4"
         },
         {
-          "url": "https://jjcao.github.io/nedo-significance.html",
-          "title": "NeDO 意义说明页"
+          "title": "双层服装 · 原始实验视频",
+          "url": "assets/TwoLayers-Style3D-Standalone.mp4"
         },
         {
-          "url": "https://github.com/zhojyu/nedo",
-          "title": "公开实现与训练时间说明"
+          "title": "NeDO 范式与应用生态 · 原图",
+          "url": "assets/nedo-significance.webp"
+        },
+        {
+          "title": "Z Potentials 对话凌迪科技 · 虚拟样衣与机器人训练",
+          "url": "https://zhuanlan.zhihu.com/p/2041209740928225692"
+        },
+        {
+          "title": "量子位 · 凌迪科技的刚柔耦合与物流分拣案例（2026.12.23）",
+          "url": "https://mp.weixin.qq.com/s/GjPtyYKNNz9-fSj-J4fFhQ"
         }
       ],
-      "evidence": "summary"
+      "evidence": "bench"
     },
     {
       "id": 6,
@@ -356,14 +365,14 @@ window.DECK_DATA = {
     {
       "id": 21,
       "section": "D / 数字内容与互动体验",
-      "title": "服装设计：从二维纸样到动态试穿",
-      "subtitle": "FashionCraft：在设计工具里查看缝合、垂坠与动态效果",
+      "title": "服装设计：打样前，先看哪里要改",
+      "subtitle": "据凌迪访谈，户外品牌 Eventyrsport 在打样前用 Style3D 核对版型。下方是另一款工具 FashionCraft 的演示。",
       "visible": [
-        "二维纸样：在工具中查看裁片与缝边。",
-        "NeDO 求解：计算缝合、垂坠和人体接触。",
-        "动态预览：查看随人物动作变化的衣物效果。"
+        "改纸样",
+        "看动态",
+        "核对实样"
       ],
-      "notes": "按用户指定的图 3，替换为 ChamIseul Creator（@PdaU3yaeE56Xce3）于 2026-12-06 发布的 FashionCraft 接入演示，保留二维纸样到动态试穿的主题。嵌入原速 22.23 秒视频；封面取自该原视频约 18 秒，画面同时包含三维穿衣模特和二维纸样。作者原帖称已把 NeDO 接入 FashionCraft，并称也在使用实时处理；视频本身显示工具调用 NeDO、烘焙 92 帧后回放约 3 秒动作，因此主页面用“动态预览”，不将这段回放当作实时在线求解的测速证据。视频 UI 名称为 Matchum，文件路径包含 FashionCraft；页面项目名沿用作者原帖。原帖未提供硬件型号、FPS 或独立计时，本页不写速度倍数。原 GarmentCode / NeDO-Metal 案例已从本页替换。",
+      "notes": "据凌迪科技访谈，丹麦户外品牌 Eventyrsport 用供应商的 DXF 纸样在 Style3D 中验证版型，在制作实物样衣之前检查合身度。这里播放的是独立开发者的 FashionCraft 演示。可与品牌方用同一批版型试做，记录首轮改版时间和实物打样次数。",
       "sources": [
         {
           "url": "https://x.com/PdaU3yaeE56Xce3/status/2129689958441275834",
@@ -372,6 +381,10 @@ window.DECK_DATA = {
         {
           "url": "https://zhoujingyu.com/nedo/",
           "title": "NeDO 官方主页：FashionCraft 社区演示"
+        },
+        {
+          "title": "Z Potentials 对话凌迪科技 · 虚拟样衣与机器人训练",
+          "url": "https://zhuanlan.zhihu.com/p/2041209740928225692"
         }
       ],
       "evidence": "community"
@@ -398,14 +411,14 @@ window.DECK_DATA = {
     {
       "id": 7,
       "section": "C / Physical AI 与机器人",
-      "title": "机器人：从抓取物体，到与人同场",
-      "subtitle": "操作柔性物体，也处理人体周围的接触",
+      "title": "机器人抓住布料后，会发生什么？",
+      "subtitle": "凌迪的物流分拣案例关注软包装滑移。下方两段 NeDO 社区演示，分别看抓取形变和布料与人体的接触。",
       "visible": [
         "机械手抓取：NDM Gym 中的布料和软体操作。",
         "护理场景：双机械臂、被单与人体共同参与接触。",
         "作者报告：15 秒被单运动，用单 GPU 7 秒计算。"
       ],
-      "notes": "这一页并列两类社区仿真，主线从抓取物体延伸到人体周围的柔性接触。左侧为 NDM Gym / Frank Dou 公开的机械手与软体演示，保留布料抓取素材入口。右侧为 Maziyar PANAHI 于 2026-12-07 发布的医院被单场景：两个机械臂抓持被单，视频从侧面及俯视角展示被单形变和人体接触。作者报告“15 秒被单运动，用单 GPU 7 秒计算”，并称展示序列中没有被单穿入人体的帧；该数字为作者报告，原帖未披露 GPU 型号、网格规模、迭代预算和完整计时边界。视频文件为 17.53 秒，与作者所述 15 秒模拟时长不是同一概念。本页呈现社区仿真能力，不代表真实护理机器人已经部署、医学效果已验证或策略训练已完成。",
+      "notes": "据量子位报道，凌迪在 SynReal 中改变包裹的材质、摆放和褶皱，再用真机试抓暴露的问题校准仿真。这里可以和物流企业联合测试，固定抓取策略，比较不同袋材和装填量下的滑落率。下方是独立的 NeDO 社区仿真，左侧来自 NDM Gym，右侧来自 Maziyar PANAHI。右侧计时由作者报告，未披露 GPU 型号和完整计时条件。两段演示均未验证真机任务成功率。",
       "sources": [
         {
           "url": "https://frank-zy-dou.github.io/ndm-gym/nedo/",
@@ -418,6 +431,10 @@ window.DECK_DATA = {
         {
           "url": "https://zhoujingyu.com/nedo/",
           "title": "NeDO 官方主页：医院场景社区演示"
+        },
+        {
+          "title": "量子位 · 凌迪科技的刚柔耦合与物流分拣案例（2026.12.23）",
+          "url": "https://mp.weixin.qq.com/s/GjPtyYKNNz9-fSj-J4fFhQ"
         }
       ],
       "evidence": "community"
@@ -503,13 +520,13 @@ window.DECK_DATA = {
       "id": 13,
       "section": "C / Physical AI 与机器人",
       "title": "让人形机器人进入柔性世界",
-      "subtitle": "C / Physical AI 与机器人 · 未来重点研究方向",
+      "subtitle": "C / Physical AI 与机器人 · 换一张软硬不同的沙发，机器人还能坐稳吗？",
       "visible": [
         "坐上沙发：身体与坐垫双向作用",
         "踩过软地毯：接触、形变与全身响应",
         "为策略训练与测试提供更快的物理仿真"
       ],
-      "notes": "人形机器人是我们希望重点推进的研究方向。坐上沙发时，坐垫变形会反过来改变身体受力；踩过软地毯时，支撑和接触也会随形变变化。控制策略给出动作，我们希望由 NeDO 加速计算机器人与环境的物理响应。这样的场景把全身运动与刚柔耦合结合起来，服务于训练和测试。 本页为研究推演，不声称已实现人形机器人训练或真实设备部署。",
+      "notes": "量子位报道了 Newton 中 SolverStyle3D 的刚柔双向耦合。把这个问题放到人形机器人身上，身体压下坐垫，坐垫的反力又会改变机器人的姿态。我们希望在仿真中改变坐垫刚度和摩擦，再用训练中没见过的实物验证坐稳成功率和躯干最大倾角。这是拟合作的研究方向。",
       "sources": [
         {
           "url": "https://ankachan.github.io/nedo-demos/#rigid",
@@ -518,6 +535,14 @@ window.DECK_DATA = {
         {
           "url": "https://github.com/newton-physics/newton-neural/pull/8",
           "title": "技术基础：Newton Neural 中的 NeDO 拓展"
+        },
+        {
+          "title": "Z Potentials 对话凌迪科技 · 虚拟样衣与机器人训练",
+          "url": "https://zhuanlan.zhihu.com/p/2041209740928225692"
+        },
+        {
+          "title": "量子位 · 凌迪科技的刚柔耦合与物流分拣案例（2026.12.23）",
+          "url": "https://mp.weixin.qq.com/s/GjPtyYKNNz9-fSj-J4fFhQ"
         }
       ],
       "evidence": "concept"
@@ -533,7 +558,7 @@ window.DECK_DATA = {
         "工程伙伴：接入工具、产品与设备",
         "合作起点：问题、算例、结果指标"
       ],
-      "notes": "我们希望以真实问题为起点开展合作。科研资助可以支持通用求解、物理任务拓展和轻量部署；企业横向可以围绕一个具体产品任务共建原型；工程伙伴可以帮助接入已有工具和设备。若能明确一个问题、一份算例和一项结果指标，就可以把交流推进为具体合作。",
+      "notes": "我们希望以真实问题为起点开展合作。科研资助可以支持通用求解、物理任务拓展和轻量部署；企业横向可以围绕一个具体产品任务共建原型；工程伙伴可以帮助接入已有工具和设备。若能明确一个问题、一份算例和一项结果指标，就可以把交流推进为具体合作。 例如，服装团队提供版型和样衣记录，机器人团队提供动作与真机测试条件。先核对接触误差，再看改版轮次或真机任务成功率。",
       "sources": [
         {
           "url": "https://faculty.dlut.edu.cn/jjcao/zh_CN/index.htm",
