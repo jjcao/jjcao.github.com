@@ -30,7 +30,6 @@
   bodies[7]=`<div class="robot-evidence"><article class="robot-case robot-grasp"><div class="robot-case-head"><span>基础操作</span>${tx('7-grasp-title-v11','抓取与形变','h3')}</div><div class="media-frame"><img loading="lazy" src="assets/ndm_grasp_soft.webp" alt="NDM Gym 机械手抓起软体方块，展示接触与形变"></div><div class="robot-case-source"><span>NDM Gym / Frank Dou</span>${link('assets/ndm_grasp_cloth.webp','布料抓取演示')}</div><p class="robot-case-caption">${tx('7-grasp-caption-v11','观察夹住、提起时软物体怎样变形。')}</p></article><article class="robot-case robot-care"><div class="robot-case-head"><span>护理场景仿真</span>${tx('7-care-title-v11','被单与人体接触','h3')}</div>${video('hospital-blanket.mp4','hospital-blanket-poster.jpg','Maziyar PANAHI：双机械臂操作被单并与人体接触的医院场景仿真')}<div class="robot-case-source"><span>Maziyar PANAHI</span>${link('https://x.com/MaziyarPanahi/status/2129994598080737695','作者原帖')}</div><div class="care-metric"><strong>15 s <small>运动</small></strong><span class="metric-divider">/</span><strong>7 s <small>计算</small></strong><span class="care-credit">单 GPU · 作者报告</span></div></article></div>`;
   bodies[8]=`<div class="live-layout"><div class="live-demo-block"><div class="live-demo-stage" id="rigidPanel"><div class="live-demo-cover rigid-video-cover"><video controls muted loop playsinline preload="metadata" poster="assets/rigid-dynamics-grid-poster.jpg" aria-label="NeDO 团队刚体拓展：刚柔交互、关节机械和碰撞传递的六格演示"><source src="assets/rigid-dynamics-grid.mp4" type="video/mp4"></video><img class="print-still" src="assets/rigid-dynamics-grid-poster.jpg" alt="NeDO 团队刚体拓展六格演示"></div></div><div class="demo-toolbar rigid-demo-toolbar"><span>团队拓展 · 原始演示</span><div><button class="demo-start" data-demo-load="rigid">亲手试一试</button><button class="demo-stop" data-demo-stop="rigid" hidden>返回视频</button><button class="demo-expand" data-demo-expand="rigid" hidden>放大交互</button>${link('https://x.com/AnkaHeChen/status/2132915143940202724','原帖')}${link('https://ankachan.github.io/nedo-demos/#rigid','独立交互')}</div></div></div><div class="live-guide"><div class="eyebrow">从物体到机械系统</div><div class="demo-action"><b>刚柔交互</b><p>机器人与布料共同响应</p></div><div class="demo-action"><b>关节联动</b><p>一处转动，其他零件怎样跟随？</p></div><div class="demo-action"><b>碰撞传递</b><p>碰撞影响多个构件的运动</p></div><div class="gear-reference"><b>齿轮与机械联动</b><p>转动一个，看相邻齿轮如何响应</p>${link('https://x.com/koguGameDev/status/2132684501314859242','播放齿轮原帖')}</div></div></div>`;
   bodies[9]=`<div class="smoke-layout"><div class="video-block"><div class="media-frame smoke-poster"><img src="assets/smoke-poster.jpg" alt="作者原帖中烟雾压力更新微调前后的真实对照画面">${link('https://x.com/zhojyu/status/2131040843016646993','播放烟雾微调视频','play-link')}</div><div class="video-label"><span>微调前 / 微调后</span>${link('https://x.com/zhojyu/status/2131238111434924391','查看参考对比')}</div><div class="adapt-line"><div><b>布料预训练</b><p>复用已有网络</p></div><div><b>烟雾任务微调</b><p>学习压力更新</p></div></div></div><div class="smoke-content"><div class="eyebrow">团队适配实验</div>${tx('9-lead','换一个任务，<br>从已有模型起步。','p','lead')}<div class="big-pair"><div><strong>400<small> 步</small></strong><span>微调训练</span></div><div><strong>≈4<small> 秒</small></strong><span>该实验设置中的微调耗时</span></div></div>${tx('9-copy','约 4 秒是这次调整模型的用时。<br>完整烟雾仿真还包含其他计算。','p','support')}<div class="status">视频与参考结果见作者原帖</div></div></div>`;
-  function concept(type,items,question){return `<div class="concept-layout"><div class="concept-image ${type}" role="img" aria-label="${'人形机器人与沙发地毯'}的概念示意"><span class="concept-label">应用推演 · AI 概念图 · 非仿真结果</span></div><div class="idea-steps">${items.map((it,i)=>`<div class="idea-step">${tx(`${type}-${i}-title`,it[0],'b')}${tx(`${type}-${i}-desc`,it[1],'p')}</div>`).join('')}${tx(`${type}-question`,question,'p','idea-question')}</div></div>`;}
   bodies[10]=`<div class="cad-cycle">
 <div class="engineering-steps">${[['CAD 设计','改尾翼形状和尺寸'],['CAE 仿真','重算受力与变形'],['制造与装配','检查工艺与装配间隙'],['试验与反馈','用实测结果修正模型']].map(([name,text],i)=>`<div><b>${name}</b><p>${text}</p></div>`).join('')}</div>
 <div class="aero-row"><figure><img src="assets/tail.jpg" alt="GA-ASI 同一机身的多种尾翼方案"><figcaption>${link('https://resources.sw.siemens.com/en-US/case-study-generalatomics/','GA-ASI 尾翼方案比较 · Siemens 案例 ↗')}</figcaption></figure><aside><small>设计与分析流程自动化　/　尾翼方案研究</small><strong>1,000+ <i>→</i> 约 100 <em>工时</em></strong><p>GA-ASI 把设计和分析工具连起来，减少反复建模的人工。这里统计的是工程师工时。</p></aside></div>
@@ -86,12 +85,28 @@
    <figure>${video('sp1.mp4','sp1.jpg','被动模型，单个红细胞挤开可变形狭缝')}<figcaption><b>仿真 · 细胞挤开狭缝</b>${link('https://pmc.ncbi.nlm.nih.gov/articles/PMC11560667/','Li 等 2024 ↗')}</figcaption><p>红细胞变形的同时，缝两侧的内皮细胞也被挤弯了。</p></figure>
    <figure>${video('sp3.mp4','sp3.jpg','主动开缝模型，多枚红细胞先后通过')}<figcaption><b>仿真 · 狭缝主动张开</b>${link('https://pmc.ncbi.nlm.nih.gov/articles/PMC11560667/','Li 等 2024 ↗')}</figcaption><p>研究者假设内皮细胞能主动让出空间，观察一串红细胞怎样通过。</p></figure>
    </div><div class="probe"><b>NeDO 的机会</b>${tx('12-slit','细胞膜很难拉伸，仿真时每步只能推进极短的时间。能否用更少步数，算准细胞通过所需的最低压差？')}</div></div>`;
-  bodies[13]=detailTabs(['分工','为什么绊脚','提前避让','借力起身','NeDO 的机会'])+
-  proof(0,video('mn-wm.mp4','mn-wm.jpg','MimicNow 用世界模型筛查动作，标出需要加练的片段'),link('https://mimicnow.github.io/#method','MimicNow · 红色标出可能失败的动作 ↗'),[
-    ['物理仿真提供训练数据','让机器人在仿真里迈步，记录它怎么落脚、身体怎么晃动。世界模型从这些记录中学习。'],
-    ['世界模型用 29 秒筛查近 13 万段动作','MimicNow 快速预演整套动作，找出最可能摔倒的片段，让机器人重点练习。'],
-    ['再用仿真检验新动作','机器人换了迈步方式，能站稳吗？让它在仿真里再走一遍，用新结果更新世界模型。']
-  ])+`<div class="mn-four" data-detail="1" hidden>
+  // MimicNow Fig. 9 and Table VIII, one profiled training run.
+  const mnTimes=[
+    ['更新动作策略与评分模型',35.5,'#455b7a'],['物理仿真',24.5,'#7045bd'],['训练世界模型',21.3,'#117d79'],
+    ['世界模型筛查动作',9.6,'#ac5b20'],['启动与准备',4.7,'#95aac3'],['其他',4.3,'#ced7e4']
+  ];
+  const mnExamples=[
+    ['berry','抓取草莓','轻了会滑落，重了会压伤。夹多紧才能拿稳？','斯坦福大学 · DexFruit','https://dex-fruit.github.io/'],
+    ['cable','装配线缆','线缆要贴着导向柱弯过去。松手后，会不会回弹脱槽？','卡内基梅隆大学 · 线缆装配','https://helennn.github.io/cable-manip/'],
+    ['sleeve','辅助穿衣','袖口要贴着手臂滑过肘部。布料起褶时，怎样拉才不会卡住？','卡内基梅隆大学等 · 辅助穿衣','https://dressing-motion.github.io/']
+  ];
+  bodies[13]=detailTabs(['谁来验证','时间花在哪','为什么绊脚','提前避让','NeDO 的机会'])+
+  proof(0,video('mn-wm.mp4','mn-wm.jpg','MimicNow 用世界模型筛查动作，标出待验证的片段'),link('https://mimicnow.github.io/#method','MimicNow · 红色标出模型认为可能失败的动作 ↗'),[
+    ['物理仿真提供训练数据','让机器人在仿真里走，记录它怎么落脚、身体怎么晃。世界模型从这些记录中学习。'],
+    ['世界模型用 29 秒筛查近 13 万段动作','第一轮标出了 12.6% 的动作，覆盖了仿真中 97% 的失败案例。哪些是误报？'],
+    ['物理仿真确认哪里真的容易摔','让机器人在仿真里反复试走。常摔的多练，能走稳的少练。新记录再用来更新世界模型。']
+  ])+`<div class="mn-time" data-detail="1" hidden>
+    <div class="mn-time-head"><div><strong>24.5%</strong><span>物理仿真用时 218.7 秒</span></div><p>MimicNow 单次训练计时<br>1 张 RTX 5090 · 共 892.2 秒</p></div>
+    <div class="mn-strip" aria-hidden="true">${mnTimes.map(([name,pct,c])=>`<span style="flex:${pct};background:${c}">${pct>5?pct+'%':''}</span>`).join('')}</div>
+    <div class="mn-key">${mnTimes.map(([name,pct,c])=>`<div><i style="background:${c}"></i>${name}<b>${pct}%</b></div>`).join('')}</div>
+    <div class="mn-repeat"><b>仿真怎么安排重试？</b><p>训练后期，仿真中每开始 10 次练习，平均有 6 次从复习清单中选动作。清单根据仿真中每个动作试了几次、失败了几次持续调整。</p></div>
+    <small>仿真用时包括计算运动、重置环境和读取状态。${link('https://arxiv.org/pdf/2612.39768#page=15','图 9 与表 VIII 中文重绘 ↗')}　${link('https://arxiv.org/pdf/2612.39768#page=13','训练安排 ↗')}</small>
+  </div>`+`<div class="mn-four" data-detail="2" hidden>
     <div class="mn-triptych">
       <figure><img src="assets/barrier_a.jpg" alt="世界模型中两腿重叠"><figcaption>世界模型里，两腿相互穿过</figcaption></figure>
       <figure><img src="assets/barrier_b.jpg" alt="仿真中一条腿挡住另一条腿"><figcaption>物理仿真里，两腿相撞，机器人摔倒</figcaption></figure>
@@ -103,20 +118,19 @@
     </div>
     ${link('https://arxiv.org/pdf/2612.39768#page=4','MimicNow · 论文图 4（a–c 原图，d–e 数据重排）↗')}
   </div>`+
-  proof(2,video('mn-barrier.mp4','mn-barrier.jpg','MimicNow 展示侧移时身体各部位的间距'),link('https://mimicnow.github.io/#method','MimicNow · 侧移时的肢体间距 ↗'),[
-    ['还差 5 厘米就开始扣分','训练时，预演中两腿的间距一旦小于 5 厘米，这个动作就会被扣分。机器人逐渐学会提前避让。'],
+  proof(3,video('mn-barrier.mp4','mn-barrier.jpg','MimicNow 展示侧移时身体各部位的间距'),link('https://mimicnow.github.io/#method','MimicNow · 侧移时的肢体间距 ↗'),[
+    ['两腿相距不到 5 厘米就扣分','训练时，预演中两腿的间距一旦小于 5 厘米，这个动作就会被扣分。机器人逐渐学会提前避让。'],
     ['平均失败动作数从 17.2 降到 0','在近 13 万段动作的仿真测试中，加入避让训练后，10 次独立训练都通过了整套测试。'],
-    ['如果任务偏要靠接触呢？','扣分能减少意外碰撞，却不能保证物体绝不穿透。要靠手掌借力，还得知道接触后会发生什么。']
+    ['如果任务偏要靠接触呢？','扣分能让两条腿少碰到一起，却不能保证它们绝不穿透。换成抓草莓，两根手指都避开果实，还能抓起来吗？']
   ])+
-  proof(3,video('mn-getup.mp4','mn-getup.jpg','Unitree G1 从地面撑起身体并站立'),link('https://mimicnow.github.io/#reality','MimicNow · Unitree G1 真机起身 ↗'),[
-    ['看手掌撑地的那一刻','手掌压住地面，地面反过来托起身体。这次接触正是起身的关键。'],
-    ['碰得到，还要撑得住','手会不会滑？双脚什么时候能接住体重？仿真要算出支撑力和摩擦力怎样变化。'],
-    ['如果手掌穿进地面','机器人可能等到手掌低于地面才发力。真机的手会更早触地，整个动作就乱了。']
-  ])+`<div class="soft-pane" data-detail="4" hidden>${concept('humanoid',[
-    ['手撑沙发，哪里能借上力？','软垫受压会下陷，手掌要贴着变形后的表面，不能穿过去。支撑力够不够，决定了能不能起身。'],
-    ['脚踩地毯，下一步还能站稳吗？','脚跟和脚尖下陷的深度不同，身体可能前倾。机器人该怎样调整落脚点？'],
-    ['NeDO 能帮上什么忙？','能否在防止穿透、算准支撑力的前提下，加快柔软物体的变形与接触计算？']
-  ],'同样的训练预算，能否多试更多材质和起身姿势，减少真机试错？')}</div>`;
+  `<div class="mn-contact" data-detail="4" hidden>
+    <div class="mn-photos">${mnExamples.map(([id,name,question,credit,url])=>`<figure>
+      <a href="${url}" target="_blank" rel="noopener noreferrer"><img src="assets/mn-${id}.jpg" alt="机器人${name}，项目实拍视频截图"></a>
+      <figcaption><b>${name}</b><p>${question}</p>${link(url,credit+' ↗')}</figcaption>
+    </figure>`).join('')}</div>
+    <div class="mn-prospect"><b>NeDO 的机会</b><p>能否在防止穿透、算准接触力的前提下，加快柔性物体仿真，在真机测试前比较更多材料和用力方式？</p></div>
+    <small>三张图均来自外部项目的真机演示。NeDO 在这些任务中的效果尚待验证。</small>
+  </div>`;
 
   bodies[14]=`<div class="partner-layout"><div>${tx('14-main','欢迎带来一个<br><em>真实算例。</em>','p','partner-main')}<p class="contact-line">现用工具 · 一次用时 · 允许误差<br><a href="mailto:jjcao@dlut.edu.cn">jjcao@dlut.edu.cn</a><br>${link('https://jjcao.github.io/','曹俊杰 · 研究主页与联系方式')}</p></div><div class="partner-options"><div class="partner-option">${tx('14-1','科研资助','b')}${tx('14-1-desc','支持亿级网格、多尺度求解<br>与复杂工况下的可靠性研究。','p')}</div><div class="partner-option">${tx('14-2','企业横向','b')}${tx('14-2-desc','共同选定任务与验收标准，<br>交付精度、用时和成本对照报告。','p')}</div><div class="partner-option">${tx('14-3','产业合作','b')}${tx('14-3-desc','引荐行业伙伴，验证效果后，<br>再接入现有软件或设备。','p')}</div></div></div>`;
   const refs=[['项目主页','论文、团队视频与社区集成','https://zhoujingyu.com/nedo/'],['开源实现','最新训练配置与预训练模型','https://github.com/zhojyu/nedo'],['刚体与刚柔交互','浏览器演示及开发分支入口','https://ankachan.github.io/nedo-demos/#rigid'],['NDM Gym','机械手 × 布料 / 软体','https://frank-zy-dou.github.io/ndm-gym/nedo/'],['烟雾适配原帖','微调实验及后续参考对比','https://x.com/zhojyu/status/2131040843016646993'],['齿轮新演示','kogu · NeDORigid 机械交互','https://x.com/koguGameDev/status/2132684501314859242'],['Blender 社区插件','预览、动画缓存与工具集成','https://github.com/LUKE-hyungjin/newton-blender'],['服装设计工具','FashionCraft · 纸样与动态预览','https://x.com/PdaU3yaeE56Xce3/status/2129689958441275834'],['面条仿真','kogu · PC 浏览器互动演示','https://x.com/koguGameDev/status/2132315302142894217'],['PhysSkin × NeDO','表示与求解结合的拓展研究','https://x.com/huahuo359/status/2132720538992947387'],['生成与物理','Majid · 角色动态组合演示','https://x.com/majidmanzarpour/status/2130103704715976996'],['护理场景','双机械臂、被单与人体接触','https://x.com/MaziyarPanahi/status/2129994598080737695'],['刚体研究演示','团队长文与六格机构视频','https://x.com/AnkaHeChen/status/2132915143940202724'],['曹俊杰','研究方向、论文与联系入口','https://jjcao.github.io/']];
@@ -186,7 +200,7 @@
   document.querySelector('#slide-12 [data-case="0"]').after(document.querySelector('#slide-12 [data-case="4"]'));
   const caseHeads={
    12:[['模拟一毫升血液，要算多少个红细胞？','血管越窄，细胞越要变形才能挤过去。要看清它们怎样通过，就要逐个计算细胞的形状和位置。'],['CT 看得见形状，支架撑开后哪里会漏？','换一个尺寸，受力和缝隙都会变。若能更快算准支架与组织的接触，就有机会多比较几种植入方案。'],['加快细胞受力计算，整场仿真能快多少？','两个团队模拟的场景和算法不同。把每项用时拆开，才能看出加速哪个环节最有用。'],['8 微米的红细胞，怎样挤过不到 1 微米的缝？','脾脏会拦下难以变形的红细胞。要算准哪些能通过，就得让细胞膜充分弯折，又不能让它穿过缝壁或自身。']],
-   13:[["同一步侧移，为什么预演能过，仿真却摔了？", "看橙色和蓝色的两条腿。哪怕只在一瞬间穿过彼此，机器人也可能学会一个现实中做不到的动作。"], ["怎样让机器人少绊到自己？", "MimicNow 在训练时就鼓励两腿提前错开，让世界模型少遇到难以预测的碰撞。"], ["走路要避免绊脚，起身却要靠双手撑地", "世界模型负责快速推演大量可能性，物理仿真负责提供动力学依据、生成可信数据、验证结果，以及处理那些学习模型难以可靠预测的复杂物理过程。"], ["换成软沙发，机器人还能撑起来吗？", "从硬地面换到软垫，支撑点会跟着手掌移动。机器人既要学会怎么用力，也要适应不同的软硬程度。"]]
+   13:[["训练近 15 分钟，物理仿真占了多久？", "世界模型负责快速推演大量可能性，物理仿真负责提供动力学依据、生成可信数据、验证结果，以及处理那些学习模型难以可靠预测的复杂物理过程。"], ["同一步侧移，为什么预演能过，仿真却摔了？", "看橙色和蓝色的两条腿。哪怕只在一瞬间穿过彼此，机器人也可能学会一个现实中做不到的动作。"], ["怎样让机器人少绊到自己？", "MimicNow 在训练时就鼓励两腿提前错开，让世界模型少遇到难以预测的碰撞。"], ["两腿可以提前错开，抓稳草莓却要靠接触", "MimicNow 的距离惩罚（Barrier）能减少绊脚。接触不可避免时，仅靠这项惩罚无法算出接触力、摩擦和形变。"]]
   };
   for(const [id,variants] of Object.entries(caseHeads)){
     const slide=$('slide-'+id);

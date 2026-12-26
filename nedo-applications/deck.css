@@ -442,4 +442,52 @@
   #slide-13 .mn-four a{font-size:12px}
 }
 #slide-13 .mn-four a{align-self:center}
-#slide-13 [data-case-sub="3"]{text-wrap:balance}
+
+/* P21 · training profile and tasks requiring contact */
+#slide-13 [data-case-sub="1"]{text-wrap:balance}
+#slide-13 :is(.mn-time,.mn-contact){display:flex;flex:1;flex-direction:column;min-height:0;justify-content:space-evenly;color:#304560}
+#slide-13 :is(.mn-time,.mn-contact) small{font-size:1.12cqw;text-align:center;color:#52647a}
+#slide-13 :is(.mn-time,.mn-contact) .text-link{color:var(--detail)}
+#slide-13 .mn-time-head,#slide-13 .mn-time-head>div{display:flex;align-items:center;gap:1.6cqw;justify-content:space-between}
+#slide-13 .mn-time-head strong{font-size:4.35cqw;line-height:1.15;color:var(--detail)}
+#slide-13 .mn-time-head span{font-size:1.9cqw;font-weight:650;color:var(--ink)}
+#slide-13 .mn-time-head p{font-size:1.28cqw;text-align:right;line-height:1.5}
+#slide-13 .mn-strip{display:flex;height:4cqw;gap:2px;overflow:hidden;border-radius:.36cqw}
+#slide-13 .mn-strip span{display:grid;place-items:center;color:white;font-size:1.6cqw;font-weight:700}
+#slide-13 .mn-key{display:grid;grid-template-columns:repeat(3,1fr);gap:.6cqw 4.2cqw;margin:.4cqw 0}
+#slide-13 .mn-key>div{display:flex;align-items:center;gap:.74cqw;font-size:1.35cqw}
+#slide-13 .mn-key i{width:1cqw;height:1cqw;border-radius:15%}
+#slide-13 .mn-key b{margin-left:auto}
+#slide-13 .mn-key>div:nth-child(2){font-weight:700;color:var(--detail)}
+#slide-13 :is(.mn-repeat,.mn-prospect){display:flex;align-items:center;gap:2cqw;border-left:.28cqw solid var(--detail);background:#f6f4fc;padding:1.1cqw 1.45cqw}
+#slide-13 :is(.mn-repeat,.mn-prospect) b{font-size:1.63cqw;color:var(--detail);flex:none}
+#slide-13 :is(.mn-repeat,.mn-prospect) p{font-size:1.36cqw;line-height:1.55}
+#slide-13 .mn-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:2.3cqw}
+#slide-13 .mn-photos figure{margin:0}
+#slide-13 .mn-photos img{display:block;width:100%;height:16.5cqw;object-fit:cover;border-radius:.4cqw}
+#slide-13 .mn-photos figcaption b{display:block;font-size:1.76cqw;color:var(--ink);margin-top:.65cqw}
+#slide-13 .mn-photos p{font-size:1.36cqw;line-height:1.55;margin:.25cqw 0 .36cqw}
+#slide-13 .mn-photos .text-link{font-size:1.06cqw}
+@media(max-width:700px) and (orientation:portrait){
+ #slide-13 :is(.mn-time,.mn-contact){gap:19px}
+ #slide-13 .mn-time-head strong{font-size:37px}
+ #slide-13 .mn-time-head>div{display:block}
+ #slide-13 .mn-time-head span{display:block;font-size:14px}
+ #slide-13 .mn-time-head p{font-size:12px;max-width:43%}
+ #slide-13 .mn-strip{height:30px}
+ #slide-13 .mn-strip span{font-size:12px}
+ #slide-13 .mn-strip span:nth-child(4){font-size:0}
+ #slide-13 .mn-key{grid-template-columns:1fr;gap:6px}
+ #slide-13 .mn-key>div{font-size:15px;gap:9px}
+ #slide-13 .mn-key i{width:11px;height:11px}
+ #slide-13 :is(.mn-time,.mn-contact) small,#slide-13 .mn-photos .text-link{font-size:12px;line-height:1.7}
+ #slide-13 .mn-photos{grid-template-columns:1fr;gap:18px}
+ #slide-13 .mn-photos img{height:auto;max-height:58vw;border-radius:6px}
+ #slide-13 :is(.mn-repeat,.mn-prospect){display:block;padding:14px;border-left-width:3px}
+ #slide-13 :is(.mn-repeat,.mn-prospect) b,#slide-13 .mn-photos figcaption b{font-size:18px}
+ #slide-13 :is(.mn-repeat,.mn-prospect,.mn-photos) p{font-size:15px;margin:5px 0}
+}
+#slide-13 .mn-photos figure:last-child img{object-position:50% 78%}
+#slide-13 .mn-photos figure:first-child img{object-position:50% 65%}
+@media(max-width:700px) and (orientation:portrait){#slide-13 .canopy-tabs{gap:6px 9px}#slide-13 .canopy-tabs button{font-size:12px}}
+@media(min-width:701px),(orientation:landscape){#slide-13 .mn-photos p{min-height:3.1em;text-wrap:balance}}
