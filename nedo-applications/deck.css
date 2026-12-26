@@ -463,8 +463,9 @@
 #slide-13 :is(.mn-repeat,.mn-prospect) b{font-size:1.63cqw;color:var(--detail);flex:none}
 #slide-13 :is(.mn-repeat,.mn-prospect) p{font-size:1.36cqw;line-height:1.55}
 #slide-13 .mn-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:2.3cqw}
-#slide-13 .mn-photos figure{margin:0}
-#slide-13 .mn-photos img{display:block;width:100%;height:16.5cqw;object-fit:cover;border-radius:.4cqw}
+#slide-13 .mn-photos figure{margin:0;min-width:0}
+#slide-13 .mn-photos .media-frame{height:16.5cqw;width:100%;background:#101623;border-radius:.4cqw;overflow:hidden}
+#slide-13 .mn-photos video{position:absolute;inset:0;width:100%;height:100%;min-width:0;object-fit:contain}
 #slide-13 .mn-photos figcaption b{display:block;font-size:1.76cqw;color:var(--ink);margin-top:.65cqw}
 #slide-13 .mn-photos p{font-size:1.36cqw;line-height:1.55;margin:.25cqw 0 .36cqw}
 #slide-13 .mn-photos .text-link{font-size:1.06cqw}
@@ -482,7 +483,7 @@
  #slide-13 .mn-key i{width:11px;height:11px}
  #slide-13 :is(.mn-time,.mn-contact) small,#slide-13 .mn-photos .text-link{font-size:12px;line-height:1.7}
  #slide-13 .mn-photos{grid-template-columns:1fr;gap:18px}
- #slide-13 .mn-photos img{height:auto;max-height:58vw;border-radius:6px}
+ #slide-13 .mn-photos .media-frame{height:auto;aspect-ratio:16/9;border-radius:6px}
  #slide-13 :is(.mn-repeat,.mn-prospect){display:block;padding:14px;border-left-width:3px}
  #slide-13 :is(.mn-repeat,.mn-prospect) b,#slide-13 .mn-photos figcaption b{font-size:18px}
  #slide-13 :is(.mn-repeat,.mn-prospect,.mn-photos) p{font-size:15px;margin:5px 0}

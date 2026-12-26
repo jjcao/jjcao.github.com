@@ -92,8 +92,8 @@
   ];
   const mnExamples=[
     ['berry','抓取草莓','轻了会滑落，重了会压伤。夹多紧才能拿稳？','斯坦福大学 · DexFruit','https://dex-fruit.github.io/'],
-    ['cable','装配线缆','线缆要贴着导向柱弯过去。松手后，会不会回弹脱槽？','卡内基梅隆大学 · 线缆装配','https://helennn.github.io/cable-manip/'],
-    ['sleeve','辅助穿衣','袖口要贴着手臂滑过肘部。布料起褶时，怎样拉才不会卡住？','卡内基梅隆大学等 · 辅助穿衣','https://dressing-motion.github.io/']
+    ['cable','装配线缆','线缆要贴着导向柱弯过去。松手后，会不会回弹脱槽？','卡内基梅隆大学 · 加速演示','https://helennn.github.io/cable-manip/'],
+    ['sleeve','辅助穿衣','手臂一动，袖口就可能卡住。怎样调整拉力和方向？','卡内基梅隆大学等 · 辅助穿衣','https://dressing-motion.github.io/']
   ];
   bodies[13]=detailTabs(['谁来验证','时间花在哪','为什么绊脚','提前避让','NeDO 的机会'])+
   proof(0,video('mn-wm.mp4','mn-wm.jpg','MimicNow 用世界模型筛查动作，标出待验证的片段'),link('https://mimicnow.github.io/#method','MimicNow · 红色标出模型认为可能失败的动作 ↗'),[
@@ -125,11 +125,11 @@
   ])+
   `<div class="mn-contact" data-detail="4" hidden>
     <div class="mn-photos">${mnExamples.map(([id,name,question,credit,url])=>`<figure>
-      <a href="${url}" target="_blank" rel="noopener noreferrer"><img src="assets/mn-${id}.jpg" alt="机器人${name}，项目实拍视频截图"></a>
+      ${video('mn-'+id+'.mp4','mn-'+id+'.jpg','机器人'+name+' · 真机演示')}
       <figcaption><b>${name}</b><p>${question}</p>${link(url,credit+' ↗')}</figcaption>
     </figure>`).join('')}</div>
-    <div class="mn-prospect"><b>NeDO 的机会</b><p>能否在防止穿透、算准接触力的前提下，加快柔性物体仿真，在真机测试前比较更多材料和用力方式？</p></div>
-    <small>三张图均来自外部项目的真机演示。NeDO 在这些任务中的效果尚待验证。</small>
+    <div class="mn-prospect"><b>NeDO 的机会</b><p>以穿衣为例，能否更快、更稳定地模拟衣袖与运动手臂的接触，既防止穿透，又算准拉力？</p></div>
+    <small>三段视频均为真机演示。仅辅助穿衣论文报告了物理仿真训练，三项任务均未验证 NeDO。</small>
   </div>`;
 
   bodies[14]=`<div class="partner-layout"><div>${tx('14-main','欢迎带来一个<br><em>真实算例。</em>','p','partner-main')}<p class="contact-line">现用工具 · 一次用时 · 允许误差<br><a href="mailto:jjcao@dlut.edu.cn">jjcao@dlut.edu.cn</a><br>${link('https://jjcao.github.io/','曹俊杰 · 研究主页与联系方式')}</p></div><div class="partner-options"><div class="partner-option">${tx('14-1','科研资助','b')}${tx('14-1-desc','支持亿级网格、多尺度求解<br>与复杂工况下的可靠性研究。','p')}</div><div class="partner-option">${tx('14-2','企业横向','b')}${tx('14-2-desc','共同选定任务与验收标准，<br>交付精度、用时和成本对照报告。','p')}</div><div class="partner-option">${tx('14-3','产业合作','b')}${tx('14-3-desc','引荐行业伙伴，验证效果后，<br>再接入现有软件或设备。','p')}</div></div></div>`;
@@ -291,8 +291,13 @@
     else if(e.key==='Home')show(0);else if(e.key==='End')show(data.length-1);
     else if(e.key.toLowerCase()==='n')openOverlay('notes');else if(e.key.toLowerCase()==='t')openOverlay('overview');else if(e.key.toLowerCase()==='f')full();else if(e.key.toLowerCase()==='e')toggleEdit();
   });
-  window.addEventListener('hashchange',()=>show(getIndex(),false));
+  function showLinkedSlide(){
+    show(getIndex(),false);
+    if(location.hash==='#21-contact')document.querySelector('#slide-13 [data-case="4"]').click();
+    else if(location.hash==='#21')document.querySelector('#slide-13 [data-case="0"]').click();
+  }
+  window.addEventListener('hashchange',showLinkedSlide);
   window.addEventListener('beforeprint',()=>document.querySelectorAll('video').forEach(v=>v.pause()));
   window.addEventListener('afterprint',()=>show(index));
-  show(getIndex(),false);
+  showLinkedSlide();
 })();
