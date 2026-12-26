@@ -86,11 +86,37 @@
    <figure>${video('sp1.mp4','sp1.jpg','被动模型，单个红细胞挤开可变形狭缝')}<figcaption><b>仿真 · 细胞挤开狭缝</b>${link('https://pmc.ncbi.nlm.nih.gov/articles/PMC11560667/','Li 等 2024 ↗')}</figcaption><p>红细胞变形的同时，缝两侧的内皮细胞也被挤弯了。</p></figure>
    <figure>${video('sp3.mp4','sp3.jpg','主动开缝模型，多枚红细胞先后通过')}<figcaption><b>仿真 · 狭缝主动张开</b>${link('https://pmc.ncbi.nlm.nih.gov/articles/PMC11560667/','Li 等 2024 ↗')}</figcaption><p>研究者假设内皮细胞能主动让出空间，观察一串红细胞怎样通过。</p></figure>
    </div><div class="probe"><b>NeDO 的机会</b>${tx('12-slit','细胞膜很难拉伸，仿真时每步只能推进极短的时间。能否用更少步数，算准细胞通过所需的最低压差？')}</div></div>`;
-  bodies[13]=detailTabs(['SuperMimic · 从仿真中学习','NeDO 展望 · 沙发与地毯'])+proof(0,video('sm-slip.mp4','sm-slip.jpg','SuperMimic 对突然打滑的预测'),link('https://supermimic.github.io/','UC Berkeley · SuperMimic（2026）　灰色是物理仿真，蓝色是预测轨迹 ↗'),[
-    ['看急停时的脚','地面变滑，灰色机器人刹不住。蓝色虚影预测它还会滑多远、身体会怎样倾斜。'],
-    ['换个动作，还能预测准吗？','机器人在世界模型里试着换一种刹车姿势。新姿势下，脚会怎样滑？'],
-    ['再回到物理仿真里试','让机器人用新学的动作继续跑仿真，用新的运动记录更新世界模型。这个过程贯穿训练。']
-  ])+`<div class="soft-pane" data-detail="1" hidden>${concept('humanoid',[['坐到沙发上','坐垫越软，身体陷得越深。<br>手该撑在哪里，才能坐稳？'],['踩过柔软地毯','脚跟压下去，支撑位置随之改变。<br>下一步迈多远，才不失去平衡？'],['仿真算错，机器人会学错什么？','如果脚掌穿进地面，或支撑力来得太迟，机器人就可能学错调整重心的时机。']],'NeDO 能否更快算准这些接触，让机器人在仿真中学会保持平衡？')}</div>`;
+  bodies[13]=detailTabs(['分工','为什么绊脚','提前避让','借力起身','NeDO 的机会'])+
+  proof(0,video('mn-wm.mp4','mn-wm.jpg','MimicNow 用世界模型筛查动作，标出需要加练的片段'),link('https://mimicnow.github.io/#method','MimicNow · 红色标出可能失败的动作 ↗'),[
+    ['物理仿真提供训练数据','让机器人在仿真里迈步，记录它怎么落脚、身体怎么晃动。世界模型从这些记录中学习。'],
+    ['世界模型用 29 秒筛查近 13 万段动作','MimicNow 快速预演整套动作，找出最可能摔倒的片段，让机器人重点练习。'],
+    ['再用仿真检验新动作','机器人换了迈步方式，能站稳吗？让它在仿真里再走一遍，用新结果更新世界模型。']
+  ])+`<div class="mn-four" data-detail="1" hidden>
+    <div class="mn-triptych">
+      <figure><img src="assets/barrier_a.jpg" alt="世界模型中两腿重叠"><figcaption>世界模型里，两腿相互穿过</figcaption></figure>
+      <figure><img src="assets/barrier_b.jpg" alt="仿真中一条腿挡住另一条腿"><figcaption>物理仿真里，两腿相撞，机器人摔倒</figcaption></figure>
+      <figure><img src="assets/barrier_c.jpg" alt="加入距离惩罚后两腿提前错开"><figcaption>提前避让，两腿错开通过</figcaption></figure>
+    </div>
+    <div class="mn-figures">
+      <div><strong>2.35 倍</strong><span>肢体相碰时，世界模型的单步预测误差<br>从 0.225 升至 0.529。</span></div>
+      <div><strong>13.75% → 0.24%</strong><span>加入避让训练后，仿真中机器人自身<br>肢体相碰的时间步占比下降。</span></div>
+    </div>
+    ${link('https://arxiv.org/pdf/2612.39768#page=4','MimicNow · 论文图 4（a–c 原图，d–e 数据重排）↗')}
+  </div>`+
+  proof(2,video('mn-barrier.mp4','mn-barrier.jpg','MimicNow 展示侧移时身体各部位的间距'),link('https://mimicnow.github.io/#method','MimicNow · 侧移时的肢体间距 ↗'),[
+    ['还差 5 厘米就开始扣分','训练时，预演中两腿的间距一旦小于 5 厘米，这个动作就会被扣分。机器人逐渐学会提前避让。'],
+    ['平均失败动作数从 17.2 降到 0','在近 13 万段动作的仿真测试中，加入避让训练后，10 次独立训练都通过了整套测试。'],
+    ['如果任务偏要靠接触呢？','扣分能减少意外碰撞，却不能保证物体绝不穿透。要靠手掌借力，还得知道接触后会发生什么。']
+  ])+
+  proof(3,video('mn-getup.mp4','mn-getup.jpg','Unitree G1 从地面撑起身体并站立'),link('https://mimicnow.github.io/#reality','MimicNow · Unitree G1 真机起身 ↗'),[
+    ['看手掌撑地的那一刻','手掌压住地面，地面反过来托起身体。这次接触正是起身的关键。'],
+    ['碰得到，还要撑得住','手会不会滑？双脚什么时候能接住体重？仿真要算出支撑力和摩擦力怎样变化。'],
+    ['如果手掌穿进地面','机器人可能等到手掌低于地面才发力。真机的手会更早触地，整个动作就乱了。']
+  ])+`<div class="soft-pane" data-detail="4" hidden>${concept('humanoid',[
+    ['手撑沙发，哪里能借上力？','软垫受压会下陷，手掌要贴着变形后的表面，不能穿过去。支撑力够不够，决定了能不能起身。'],
+    ['脚踩地毯，下一步还能站稳吗？','脚跟和脚尖下陷的深度不同，身体可能前倾。机器人该怎样调整落脚点？'],
+    ['NeDO 能帮上什么忙？','能否在防止穿透、算准支撑力的前提下，加快柔软物体的变形与接触计算？']
+  ],'同样的训练预算，能否多试更多材质和起身姿势，减少真机试错？')}</div>`;
 
   bodies[14]=`<div class="partner-layout"><div>${tx('14-main','欢迎带来一个<br><em>真实算例。</em>','p','partner-main')}<p class="contact-line">现用工具 · 一次用时 · 允许误差<br><a href="mailto:jjcao@dlut.edu.cn">jjcao@dlut.edu.cn</a><br>${link('https://jjcao.github.io/','曹俊杰 · 研究主页与联系方式')}</p></div><div class="partner-options"><div class="partner-option">${tx('14-1','科研资助','b')}${tx('14-1-desc','支持亿级网格、多尺度求解<br>与复杂工况下的可靠性研究。','p')}</div><div class="partner-option">${tx('14-2','企业横向','b')}${tx('14-2-desc','共同选定任务与验收标准，<br>交付精度、用时和成本对照报告。','p')}</div><div class="partner-option">${tx('14-3','产业合作','b')}${tx('14-3-desc','引荐行业伙伴，验证效果后，<br>再接入现有软件或设备。','p')}</div></div></div>`;
   const refs=[['项目主页','论文、团队视频与社区集成','https://zhoujingyu.com/nedo/'],['开源实现','最新训练配置与预训练模型','https://github.com/zhojyu/nedo'],['刚体与刚柔交互','浏览器演示及开发分支入口','https://ankachan.github.io/nedo-demos/#rigid'],['NDM Gym','机械手 × 布料 / 软体','https://frank-zy-dou.github.io/ndm-gym/nedo/'],['烟雾适配原帖','微调实验及后续参考对比','https://x.com/zhojyu/status/2131040843016646993'],['齿轮新演示','kogu · NeDORigid 机械交互','https://x.com/koguGameDev/status/2132684501314859242'],['Blender 社区插件','预览、动画缓存与工具集成','https://github.com/LUKE-hyungjin/newton-blender'],['服装设计工具','FashionCraft · 纸样与动态预览','https://x.com/PdaU3yaeE56Xce3/status/2129689958441275834'],['面条仿真','kogu · PC 浏览器互动演示','https://x.com/koguGameDev/status/2132315302142894217'],['PhysSkin × NeDO','表示与求解结合的拓展研究','https://x.com/huahuo359/status/2132720538992947387'],['生成与物理','Majid · 角色动态组合演示','https://x.com/majidmanzarpour/status/2130103704715976996'],['护理场景','双机械臂、被单与人体接触','https://x.com/MaziyarPanahi/status/2129994598080737695'],['刚体研究演示','团队长文与六格机构视频','https://x.com/AnkaHeChen/status/2132915143940202724'],['曹俊杰','研究方向、论文与联系入口','https://jjcao.github.io/']];
@@ -160,7 +186,7 @@
   document.querySelector('#slide-12 [data-case="0"]').after(document.querySelector('#slide-12 [data-case="4"]'));
   const caseHeads={
    12:[['模拟一毫升血液，要算多少个红细胞？','血管越窄，细胞越要变形才能挤过去。要看清它们怎样通过，就要逐个计算细胞的形状和位置。'],['CT 看得见形状，支架撑开后哪里会漏？','换一个尺寸，受力和缝隙都会变。若能更快算准支架与组织的接触，就有机会多比较几种植入方案。'],['加快细胞受力计算，整场仿真能快多少？','两个团队模拟的场景和算法不同。把每项用时拆开，才能看出加速哪个环节最有用。'],['8 微米的红细胞，怎样挤过不到 1 微米的缝？','脾脏会拦下难以变形的红细胞。要算准哪些能通过，就得让细胞膜充分弯折，又不能让它穿过缝壁或自身。']],
-   13:[['当脚下的地毯也会变形，机器人还能站稳吗？','从会打滑的硬地面换到会下陷的地毯，物理仿真还得算出脚下的形变和反作用力。']]
+   13:[["同一步侧移，为什么预演能过，仿真却摔了？", "看橙色和蓝色的两条腿。哪怕只在一瞬间穿过彼此，机器人也可能学会一个现实中做不到的动作。"], ["怎样让机器人少绊到自己？", "MimicNow 在训练时就鼓励两腿提前错开，让世界模型少遇到难以预测的碰撞。"], ["走路要避免绊脚，起身却要靠双手撑地", "世界模型负责快速推演大量可能性，物理仿真负责提供动力学依据、生成可信数据、验证结果，以及处理那些学习模型难以可靠预测的复杂物理过程。"], ["换成软沙发，机器人还能撑起来吗？", "从硬地面换到软垫，支撑点会跟着手掌移动。机器人既要学会怎么用力，也要适应不同的软硬程度。"]]
   };
   for(const [id,variants] of Object.entries(caseHeads)){
     const slide=$('slide-'+id);
