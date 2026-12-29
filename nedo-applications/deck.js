@@ -7,7 +7,7 @@
   const link = (url, label, cls='text-link') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   const video = (file,poster,label) => `<div class="media-frame"><video controls muted loop playsinline preload="metadata" poster="assets/${poster}" aria-label="${label}"><source src="assets/${file}" type="video/mp4"></video><img class="print-still" src="assets/${poster}" alt="${label}"></div>`;
   const tones = {22:'D',21:'D',5:'D',6:'D',7:'C',8:'A',9:'D',10:'A',11:'A',12:'B',13:'C'};
-  const chapters={2:'00 / 个人简介',24:'00 / NeDO',3:'01 / 应用与价值',21:'01 / 行业案例',4:'02 / 论文实验',5:'02 / 服装仿真',17:'02 / 材料变化',18:'02 / 材料变化',19:'02 / 现场交互',8:'02 / 现场交互',16:'02 / 从训练到测试',20:'02 / 方法与生态',25:'02 / 团队实测',6:'02 / 数字内容',7:'02 / 机器人',9:'02 / 跨任务适配',10:'03 / 航空工程',11:'03 / 航天工程',12:'03 / 生物医学',13:'03 / 人形机器人',26:'04 / 前沿研究',27:'04 / 现场讨论',14:'04 / 科研资助与产业合作',22:'附录 A / 社区案例',23:'附录 B / 拓展研究',15:'附录 C / 参考资料'};
+  const chapters={2:'00 / 个人简介',24:'00 / NeDO',3:'01 / 应用与价值',21:'01 / 行业案例',4:'02 / 论文实验',5:'02 / 服装仿真',17:'02 / 材料变化',18:'02 / 材料变化',19:'02 / 现场交互',8:'02 / 现场交互',16:'02 / 从训练到测试',20:'02 / 方法与生态',25:'02 / 团队实测',6:'02 / 数字内容',7:'02 / 机器人',9:'02 / 跨任务适配',10:'03 / 工业研发',11:'03 / 航天工程',12:'03 / 生物医学',13:'03 / 人形机器人',26:'04 / 前沿研究',27:'04 / 现场讨论',14:'04 / 科研资助与产业合作',22:'附录 A / 社区案例',23:'附录 B / 拓展研究',15:'附录 C / 参考资料'};
   
   
   
@@ -32,10 +32,6 @@
   bodies[7]=`<div class="robot-evidence"><article class="robot-case robot-grasp"><div class="robot-case-head"><span>家庭服务</span>${tx('7-grasp-title-v16','机械臂折叠衣物','h3')}</div>${video('franka.mp4','franka.webp','Franka 机械臂折叠 T 恤仿真')}<div class="robot-case-source"><span>NeDO 团队实验</span>${link('https://ankachan.github.io/Projects/NeDO/','项目主页')}</div></article><article class="robot-case robot-care"><div class="robot-case-head"><span>医疗护理</span>${tx('7-care-title-v16','双机械臂为患者盖被','h3')}</div>${video('hospital-blanket.mp4','hospital-blanket-poster.jpg','Maziyar PANAHI：双机械臂操作被单并与人体接触的医院场景仿真')}<div class="robot-case-source"><span>NeDO 社区应用 · Maziyar PANAHI</span>${link('https://x.com/MaziyarPanahi/status/2129994598080737695','作者原帖')}</div></article></div><p class="robot-case-caption">高效、可信的柔性物体仿真，有望降低服务机器人获取训练数据和验证操作策略的成本。</p>`;
   bodies[8]=`<div class="live-layout"><div class="live-demo-block"><div class="live-demo-stage" id="rigidPanel"><div class="live-demo-cover rigid-video-cover"><video controls muted loop playsinline preload="metadata" poster="assets/rigid-dynamics-grid-poster.jpg" aria-label="NeDO 团队刚体拓展：刚柔交互、关节机械和碰撞传递的六格演示"><source src="assets/rigid-dynamics-grid.mp4" type="video/mp4"></video><img class="print-still" src="assets/rigid-dynamics-grid-poster.jpg" alt="NeDO 团队刚体拓展六格演示"></div></div><div class="demo-toolbar rigid-demo-toolbar"><span>团队拓展 · 原始演示</span><div><button class="demo-start" data-demo-load="rigid">亲手试一试</button><button class="demo-stop" data-demo-stop="rigid" hidden>返回视频</button><button class="demo-expand" data-demo-expand="rigid" hidden>放大交互</button>${link('https://x.com/AnkaHeChen/status/2132915143940202724','原帖')}${link('https://ankachan.github.io/nedo-demos/#rigid','独立交互')}</div></div></div><div class="live-guide"><div class="eyebrow">从物体到机械系统</div><div class="demo-action"><b>刚柔交互</b><p>机器人与布料共同响应</p></div><div class="demo-action"><b>关节联动</b><p>一处转动，其他零件怎样跟随？</p></div><div class="demo-action"><b>碰撞传递</b><p>碰撞影响多个构件的运动</p></div><div class="gear-reference"><b>齿轮与机械联动</b><p>转动一个，看相邻齿轮如何响应</p>${link('https://x.com/koguGameDev/status/2132684501314859242','播放齿轮原帖')}</div></div></div>`;
   bodies[9]=`<div class="smoke-layout"><div class="video-block"><div class="media-frame smoke-poster"><img src="assets/smoke-poster.jpg" alt="作者原帖中烟雾压力更新微调前后的真实对照画面">${link('https://x.com/zhojyu/status/2131040843016646993','播放烟雾微调视频','play-link')}</div><div class="video-label"><span>微调前 / 微调后</span>${link('https://x.com/zhojyu/status/2131238111434924391','查看参考对比')}</div><div class="adapt-line"><div><b>布料预训练</b><p>复用已有网络</p></div><div><b>烟雾任务微调</b><p>学习压力更新</p></div></div></div><div class="smoke-content"><div class="eyebrow">团队适配实验</div>${tx('9-lead','换一个任务，<br>从已有模型起步。','p','lead')}<div class="big-pair"><div><strong>400<small> 步</small></strong><span>微调训练</span></div><div><strong>≈4<small> 秒</small></strong><span>该实验设置中的微调耗时</span></div></div>${tx('9-copy','约 4 秒是这次调整模型的用时。<br>完整烟雾仿真还包含其他计算。','p','support')}<div class="status">视频与参考结果见作者原帖</div></div></div>`;
-  bodies[10]=`<div class="cad-cycle">
-<div class="engineering-steps">${[['CAD 设计','改尾翼形状和尺寸'],['CAE 仿真','重算受力与变形'],['制造与装配','检查工艺与装配间隙'],['试验与反馈','用实测结果修正模型']].map(([name,text],i)=>`<div><b>${name}</b><p>${text}</p></div>`).join('')}</div>
-<div class="aero-row"><figure><img src="assets/tail.jpg" alt="GA-ASI 同一机身的多种尾翼方案"><figcaption>${link('https://resources.sw.siemens.com/en-US/case-study-generalatomics/','GA-ASI 尾翼方案比较 · Siemens 案例 ↗')}</figcaption></figure><aside><small>设计与分析流程自动化　/　尾翼方案研究</small><strong>1,000+ <i>→</i> 约 100 <em>工时</em></strong><p>GA-ASI 把设计和分析工具连起来，减少反复建模的人工。这里统计的是工程师工时。</p></aside></div>
-<div class="probe"><b>NeDO 可以参与哪一步？</b>${tx('10-op','设计变更后，能否更快地重算多种载荷下的结构变形与接触？')}</div></div>`;
   bodies[11]=`<div class="canopy-tabs"><button data-asp="0" aria-pressed="true">开伞实拍与仿真</button><button data-asp="1" aria-pressed="false">伞衣、伞绳与计算规模</button></div><div class="space-case" data-flight="0"><div class="evidence-pair">
 <figure>${video('aspire-flight.mp4','aspire-flight.jpg','NASA ASPIRE 第三次飞行试验实拍')}<figcaption><b>2018 年 · 高空试验实拍</b>${link('https://science.nasa.gov/resource/parachute-for-perseverance/','NASA / JPL-Caltech ↗')}</figcaption></figure>
 <figure><a class="flow-shot" href="https://www.nas.nasa.gov/SC23/research/project11.html" target="_blank" rel="noopener noreferrer"><img src="assets/aspire.png" alt="NASA LAVA 模拟超声速开伞，颜色表示气流密度"></a><figcaption><b>2023 年 · 开伞仿真</b>${link('https://www.nas.nasa.gov/SC23/research/project11.html','NASA Ames · LAVA 仿真 ↗')}</figcaption></figure></div>
@@ -53,9 +49,38 @@
     scope.querySelectorAll('[data-case]').forEach(x=>x.setAttribute('aria-pressed',x===b));
     scope.querySelectorAll('[data-detail]').forEach(el=>{
       el.hidden=el.dataset.detail!==b.dataset.case;
-      el.querySelectorAll('video').forEach(v=>{if(el.hidden)v.pause();else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})})
+      el.querySelectorAll('video').forEach(v=>{if(el.hidden||v.hidden)v.pause();else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})})
     })
   });
+  const industry=data.find(x=>x.id===10);
+  const demo18=(file,label)=>`<video muted loop playsinline preload="metadata" src="assets/${file}.mp4" aria-label="${label}"></video>`;
+  bodies[10]=detailTabs(['机翼设计','汽车碰撞'])+`
+  <div class="ind18" data-detail="0">
+    <figure><div>${demo18('wind','翼型风洞实拍')}<img hidden src="assets/icing.jpg" alt="NASA 结冰机翼气流分离仿真"></div>
+    <figcaption><button data-play18>播放</button><span id="windCredit">${link(industry.sources[0].url,'剑桥大学 · 风洞实拍 ↗')} · ${link(industry.sources[1].url,'CC BY-SA 3.0')}</span><button id="swap18">看 NASA 流场图</button></figcaption></figure>
+    <aside><img src="assets/aircraft.jpg" alt="NASA 整机表面压力对比"><small>左侧　原始设计　　　右侧　优化后</small>
+    <b>4% <em>NASA 仿真中的最高减阻幅度</em></b>
+    <p>一次整机优化要做数百次仿真，动用 1,280 个 CPU 核心，最长耗时 100 小时。 ${link(industry.sources[3].url,'NASA ↗')}</p></aside>
+    <div class="ask18"><strong>NeDO 的机会</strong>能否加快气流计算，让工程师在同样的时间里评估更多由 AI 生成的外形方案？</div></div>
+  <div class="ind18" data-detail="1" hidden>
+    <figure><div>${demo18('yaris','丰田 Yaris 正面碰撞仿真')}</div><figcaption><button data-play18>播放</button>横轴　时间（毫秒）<span>纵轴　整车减速度（g）</span></figcaption></figure>
+    <aside><p>模拟正面碰撞的前 40 毫秒</p><b>8.4 <em>分钟 · 192 个 CPU 核心</em></b><p>换个车速、角度或碰撞位置，就要重新验证。</p><p>车身橙色表示永久变形。约 49 毫秒时，整车减速度达到 45 g。</p><small>${link(industry.sources[4].url,'cloudHPC ↗')}　动画约 98 毫秒，计时仅含前 40 毫秒</small></aside>
+    <div class="ask18"><strong>NeDO 的机会</strong>能否更快算准材料变形、接触与破坏，在制造样车前发现更多设计缺陷？</div></div>`;
+  $('stage').addEventListener('click',e=>{
+    const fig=e.target.closest('.ind18 figure');if(!fig)return;
+    const v=fig.querySelector('video'), btn=fig.querySelector('[data-play18]');
+    if(e.target.id==='swap18'){
+      const ice=fig.querySelector('img'), showIce=ice.hidden;
+      ice.hidden=!showIce; v.hidden=btn.hidden=showIce;
+      $('windCredit').innerHTML=showIce?link(industry.sources[2].url,'NASA · 结冰机翼流场仿真 ↗'):link(industry.sources[0].url,'剑桥大学 · 风洞实拍 ↗')+' · '+link(industry.sources[1].url,'CC BY-SA 3.0');
+      e.target.textContent=showIce?'返回风洞实拍':'看 NASA 流场图';
+      if(showIce)v.pause();else v.play().catch(()=>{});
+    }else if(e.target===btn||e.target===v){if(v.paused)v.play().catch(()=>{});else v.pause()}
+  });
+  for(const ev of ['play','pause'])$('stage').addEventListener(ev,e=>{
+    if(e.target.matches('.ind18 video'))e.target.closest('figure').querySelector('button').textContent=e.target.paused?'播放':'暂停';
+  },true);
+
   bodies[12]=detailTabs(['血细胞与瓣叶','一毫升血液','CT 与虚拟植入','时间花在哪？','脾脏狭缝'])+`<div class="cardio-case" data-detail="0"><div class="evidence-pair">
 <figure>${video('blood-flow.mp4','blood-flow.jpg','Lykov 等人模拟血细胞在三维动脉网络中的运动')}<figcaption><b>红细胞挤过血管</b>${link('https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004410#sec006','Lykov 等 · PLOS 原片节选 ↗')}</figcaption><p>当两个细胞几乎贴在一起，夹在中间的血浆怎样排开？这会影响细胞变形和通过狭窄处的速度。</p></figure>
 <figure>${video('trileaflet.mp4','trileaflet.jpg','Simcenter 三叶心脏瓣膜流固耦合仿真开合动画')}<figcaption><b>三片瓣叶如何合拢</b>${link('https://blogs.sw.siemens.com/simcenter/fsi-simulation-heart-valve/','Siemens · 简化开合动画 ↗')}</figcaption><p>瓣叶要相互贴合，不能彼此穿透。血液可以从没合严的缝隙回流，不能穿过瓣叶。动画预留了间隙。</p></figure></div>
@@ -179,7 +204,7 @@
   bodies[27]=`<div class="topic-layout"><div class="topics">${prompts.map(([tag,q],k)=>`<button type="button" aria-pressed="false" data-topic="${k}"><i></i><b>${tag}</b><span>${q}</span></button>`).join('')}</div><div class="talk-prompt"><div class="eyebrow">请举一个例子</div><h3>最想把哪一步<br>从多久缩到多久？</h3><p>精度至少要达到多少？<br>如果能做到，会改变哪个决定？</p></div></div>`;
   $('stage').addEventListener('click', e=>{const b=e.target.closest('[data-topic]');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));});
 
-  $('stage').innerHTML=data.map((item,page)=>{const id=item.id;return `<section class="slide ${id===1?'cover':id===20?'significance-slide':id===25?'bench-slide':id===2?'profile-slide':id===24?'intro-slide':''}" id="slide-${id}" data-slide="${id}" data-tone="${tones[id]||'A'}" aria-label="第 ${page+1} 页：${esc(item.title)}">${id===1?bodies[id]:`<div class="kicker">${esc(chapters[id])}</div>${tx(`${id}-title${id===2?'-v12':id===12?'-v3':id===5?'-v7':[6,7,8,21].includes(id)?'-v11':''}`,esc(item.title),'h2')}${tx(`${id}-subtitle${id===2?'-v12':id===12?'-v3':id===5?'-v7':[6,7,8,21].includes(id)?'-v11':''}`,esc(item.subtitle),'p','subtitle')}<div class="content">${bodies[id]}</div><footer class="slide-footer"><button class="source-open" data-notes="${id}">${id===2?'Scholar 数据 + 项目材料':id===16?'团队论文实验':id===8?'团队拓展 + 第三方演示':states[item.evidence]} · 备注与来源</button><span class="domain-stamp">${tones[id]?'<i></i>'+domains[tones[id]]:id===2?'Junjie Cao':'Neural Deformable Optimizer'}</span></footer>`}</section>`}).join('');
+  $('stage').innerHTML=data.map((item,page)=>{const id=item.id;return `<section class="slide ${id===1?'cover':id===20?'significance-slide':id===25?'bench-slide':id===2?'profile-slide':id===24?'intro-slide':''}" id="slide-${id}" data-slide="${id}" data-tone="${tones[id]||'A'}" aria-label="第 ${page+1} 页：${esc(item.title)}">${id===1?bodies[id]:`<div class="kicker">${esc(chapters[id])}</div>${tx(`${id}-title${id===10?'-industry':id===2?'-v12':id===12?'-v3':id===5?'-v7':[6,7,8,21].includes(id)?'-v11':''}`,esc(item.title),'h2')}${tx(`${id}-subtitle${id===10?'-industry':id===2?'-v12':id===12?'-v3':id===5?'-v7':[6,7,8,21].includes(id)?'-v11':''}`,esc(item.subtitle),'p','subtitle')}<div class="content">${bodies[id]}</div><footer class="slide-footer"><button class="source-open" data-notes="${id}">${id===2?'Scholar 数据 + 项目材料':id===16?'团队论文实验':id===8?'团队拓展 + 第三方演示':states[item.evidence]} · 备注与来源</button><span class="domain-stamp">${tones[id]?'<i></i>'+domains[tones[id]]:id===2?'Junjie Cao':'Neural Deformable Optimizer'}</span></footer>`}</section>`}).join('');
   document.querySelectorAll('[data-trial]').forEach(btn=>btn.onclick=()=>{
     document.querySelectorAll('[data-trial]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
     document.querySelectorAll('.trial').forEach((el,i)=>{el.hidden=i!==Number(btn.dataset.trial);const v=el.querySelector('video');if(el.hidden)v.pause();else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});});
@@ -203,6 +228,7 @@
 
   document.querySelector('#slide-12 [data-case="0"]').after(document.querySelector('#slide-12 [data-case="4"]'));
   const caseHeads={
+   10:[industry.visible.slice(2)],
    12:[['模拟一毫升血液，要算多少个红细胞？','血管越窄，细胞越要变形才能挤过去。要看清它们怎样通过，就要逐个计算细胞的形状和位置。'],['CT 看得见形状，支架撑开后哪里会漏？','换一个尺寸，受力和缝隙都会变。若能更快算准支架与组织的接触，就有机会多比较几种植入方案。'],['加快细胞受力计算，整场仿真能快多少？','两个团队模拟的场景和算法不同。把每项用时拆开，才能看出加速哪个环节最有用。'],['8 微米的红细胞，怎样挤过不到 1 微米的缝？','脾脏会拦下难以变形的红细胞。要算准哪些能通过，就得让细胞膜充分弯折，又不能让它穿过缝壁或自身。']],
    13:[["训练近 15 分钟，物理仿真占了多久？", "世界模型负责快速推演大量可能性，物理仿真负责提供动力学依据、生成可信数据、验证结果，以及处理那些学习模型难以可靠预测的复杂物理过程。"], ["同一步侧移，为什么预演能过，仿真却摔了？", "看橙色和蓝色的两条腿。哪怕只在一瞬间穿过彼此，机器人也可能学会一个现实中做不到的动作。"], ["怎样让机器人少绊到自己？", "MimicNow 在训练时就鼓励两腿提前错开，让世界模型少遇到难以预测的碰撞。"], ["两腿可以提前错开，抓稳草莓却要靠接触", "MimicNow 的距离惩罚（Barrier）能减少绊脚。接触不可避免时，仅靠这项惩罚无法算出接触力、摩擦和形变。"]]
   };
@@ -229,7 +255,7 @@
   function toast(message){$('toast').textContent=message;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2800)}
   function show(i,updateHash=true){
     index=Math.max(0,Math.min(data.length-1,i));
-    slides.forEach((el,n)=>{const active=n===index;el.classList.toggle('active',active);el.setAttribute('aria-hidden',String(!active));el.querySelectorAll('video').forEach(v=>{if(v.closest('.trial[hidden],.f-panel[hidden],[data-flight][hidden],[data-detail][hidden]'))v.pause();else if(v.closest('#humanoitPlayer')){if(!active)v.pause()}else if(active && !matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});else v.pause()});if(!active)el.querySelectorAll('.live-demo-stage iframe').forEach(frame=>unloadDemo(frame.dataset.demo))});
+    slides.forEach((el,n)=>{const active=n===index;el.classList.toggle('active',active);el.setAttribute('aria-hidden',String(!active));el.querySelectorAll('video').forEach(v=>{if(v.hidden||v.closest('.trial[hidden],.f-panel[hidden],[data-flight][hidden],[data-detail][hidden]'))v.pause();else if(v.closest('#humanoitPlayer')){if(!active)v.pause()}else if(active && !matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});else v.pause()});if(!active)el.querySelectorAll('.live-demo-stage iframe').forEach(frame=>unloadDemo(frame.dataset.demo))});
     $('pageCounter').textContent=`${String(index+1).padStart(2,'0')} / ${data.length}`;
     $('currentSection').textContent=data[index].section;
     $('progress').style.width=`${(index+1)/data.length*100}%`;

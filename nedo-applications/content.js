@@ -580,26 +580,36 @@ window.DECK_DATA = {
       "id": 10,
       "sources": [
         {
-          "title": "Siemens × GA-ASI · 飞机尾翼方案研究中的 CAD 与 CAE 集成",
-          "url": "https://resources.sw.siemens.com/en-US/case-study-generalatomics/"
+          "title": "剑桥大学 · Holger Babinsky 风洞实拍",
+          "url": "https://commons.wikimedia.org/wiki/File:Flow_over_aerofoils.webm"
         },
         {
-          "title": "空客“明日之翼”项目 · 系统集成、结构试验与规模制造",
-          "url": "https://www.airbus.com/en/newsroom/press-releases/2021-09-airbus-begins-assembly-of-first-future-eco-wing-prototype"
+          "title": "风洞视频节选 · CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/"
         },
         {
-          "title": "NeDO · 团队公开论文与演示",
-          "url": "https://zhoujingyu.com/nedo/"
+          "title": "NASA · 结冰机翼流场视频",
+          "url": "https://www.nas.nasa.gov/SC24/research/project04.php"
+        },
+        {
+          "title": "NASA · 整机气动优化与减阻数据",
+          "url": "https://www.nas.nasa.gov/SC24/research/project03.php"
+        },
+        {
+          "title": "cloudHPC · Yaris 碰撞动画与性能测试",
+          "url": "https://cloudhpc.cloud/2026/11/01/opencourant-crash-simulation-toyota-yaris-scalability/"
         }
       ],
       "evidence": "researchcase",
-      "section": "航空工程",
-      "title": "飞机改一次设计，哪些工作要跟着重做？",
-      "subtitle": "工程师改动几何形状后，还要更新分析模型，核对制造工艺，再用实物试验检验设计。",
-      "notes": "本页展示工作流程。案例中的 90% 是设计研究所需的人工作业量变化，不能推断仿真求解提速了多少。\n\n以飞机尾翼为例。设计师调整形状，分析团队要更新网格、连接和载荷，检查受力与变形。制造团队核对工艺和装配，再用试验数据修正模型。每次改动都可能触发又一轮计算。\n\nGA-ASI 在尾翼方案研究中使用集成和自动化的 CAD、CAE 流程。Siemens 案例报告人工投入从 1,000 多小时降至约 100 小时。收益涵盖设计自动化，不能归因于某个求解器。图示来自同一案例。\n\n另一个行业实例是空客“明日之翼”。三件全尺寸机翼原型分别用于系统集成、结构试验与计算模型对照、规模化装配与生产模型对照。\n\nNeDO 可能参与反复计算结构变形与接触的部分。先查现有软件的时间开销，确认瓶颈在物理计算还是几何清理与网格生成。只有前者才直接受益于求解加速。",
+      "section": "工业研发",
+      "title": "飞机的外形怎样改，飞起来更省油？",
+      "subtitle": "机翼弯曲一点，气流就会改变。降低飞行阻力，有望让飞机在多年运营中持续节油。",
+      "notes": "01　发现更好的设计\n左侧是剑桥大学 Holger Babinsky 的风洞实拍（原片 60–82 秒，静音转码，节选沿用 CC BY-SA 3.0）。观察烟线怎样绕过翼型。切换到 NASA 结冰机翼图，可以看见气流离开翼面。它与右侧的减阻研究是两个项目。\n\n右图来自 NASA Ames。颜色表示机身表面压力，橙色显示激波。LAVA 团队在 Electra 上用 32 个节点、1,280 个核心做整机优化，最长耗时 100 小时。4% 是阻力最大降幅，实际节油还取决于航程和飞行条件。\n\n如果 AI 提出更多外形，工程师仍要比较不同速度、高度与姿态下的表现。NeDO 在烟雾中的压力求解是研究起点，能否准确计算机翼绕流、缩短优化周期仍需验证。\n\n02　提前发现设计缺陷\n车头通过折叠、挤压来吸能。如果钢板在仿真里相互穿过，受力和吸能就可能算错。工程师需要改变速度、角度和撞击位置，逐一比较不同结构。提前发现薄弱处，有机会减少样车返工。\n\ncloudHPC 用 OpenCourant 显式有限元模拟丰田 Yaris 以 56 km/h 正面撞墙。940 个零件、约 152 万单元，前 40 毫秒共 40,171 步。192 个 CPU 核心用时 8.4 分钟。动画由原动图转码、调整播放速度，展示约 98 毫秒。长时测试在 98.2 毫秒中断。\n\n曲线由整车平动动能推算，约第 49 毫秒达到 45 g。g 为重力加速度，整车减速度与乘员承受的加速度有别。NeDO 的塑性、接触和防穿实验提供了研究基础，碰撞力与吸能精度仍待验证。以上均为外部案例。",
       "visible": [
-        "飞机改一次设计，哪些工作要跟着重做？",
-        "工程师改动几何形状后，还要更新分析模型，核对制造工艺，再用实物试验检验设计。"
+        "飞机的外形怎样改，飞起来更省油？",
+        "机翼弯曲一点，气流就会改变。降低飞行阻力，有望让飞机在多年运营中持续节油。",
+        "汽车碰撞时，哪里该硬，哪里该软？",
+        "车头要能变形吸收冲击，乘员舱要尽量保持完整。换一种材料、改一处厚度，都可能改变结果。"
       ]
     },
     {
