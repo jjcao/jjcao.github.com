@@ -159,8 +159,10 @@
    <div class="f-panel founder"><div class="enterprise">
    <small>Style3D　/　凌迪科技</small>
    <div class="reach">3,000<span>+ 家客户</span></div>
-   ${tx('comp-p','客户包括安踏、波司登等品牌。沿着一件衣服的生产过程看，面料厂、品牌方和代工厂各自用它做什么？','p')}
-   ${link('https://m.eeo.com.cn/2026/0916/1037759.shtml','经济观察报 · 2026 年 9 月 ↗')}　${link('https://zhresource.style3d.com/news5','研究院介绍 ↗')}
+   ${tx('comp-clients','覆盖服装品牌、面料供应商和生产制造企业，包括安踏、波司登等。','p')}
+   ${tx('comp-newton','进入 NVIDIA Newton 生态','h3')}
+   ${tx('comp-solver','凌迪自主研发的布料仿真求解器已集成至 Newton，并进一步支持机器人与柔性物体的交互仿真。','p')}
+   <div class="enterprise-links">${link('https://m.eeo.com.cn/2026/0916/1037759.shtml','客户与市场 ↗')}${link('https://github.com/newton-physics/newton/tree/main/newton/_src/solvers/style3d','Newton 官方代码 ↗')}${link('https://www.jiemian.com/article/15482735.html','最新进展 ↗')}</div>
    </div><div class="researchers"><small>凌迪研究院　/　计算机图形学团队</small>
    <div><b>王华民</b>${tx('comp-w','凌迪首席科学家。因物理仿真研究贡献，当选国际计算机学会（ACM）杰出会员。')}</div>
    <div><b>杨垠</b>${tx('comp-y','犹他大学副教授，专攻高速仿真。获美国国家科学基金会青年教师 CAREER 奖。')}</div>

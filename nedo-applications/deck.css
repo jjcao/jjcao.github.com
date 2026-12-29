@@ -514,3 +514,12 @@
 }
 
 #slide-3 .field p{text-wrap:balance}
+
+#slide-21 .enterprise-links{display:flex;gap:1.2em;flex-wrap:wrap}
+#slide-21 .enterprise h3{color:#132d47;border-top:1px solid #dce3ec;padding-top:.65em}
+@media(min-width:701px),(orientation:landscape){
+#slide-21 .enterprise .reach{font-size:4.5cqw;line-height:1.12;margin:.42cqw 0}
+#slide-21 .enterprise p{font-size:1.33cqw;line-height:1.55;margin:.55cqw 0 1.05cqw}
+#slide-21 .enterprise h3{font-size:1.98cqw}
+#slide-21 .enterprise-links{gap:1.3cqw}
+}
