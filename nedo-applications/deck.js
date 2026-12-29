@@ -7,7 +7,7 @@
   const link = (url, label, cls='text-link') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   const video = (file,poster,label) => `<div class="media-frame"><video controls muted loop playsinline preload="metadata" poster="assets/${poster}" aria-label="${label}"><source src="assets/${file}" type="video/mp4"></video><img class="print-still" src="assets/${poster}" alt="${label}"></div>`;
   const tones = {22:'D',21:'D',5:'D',6:'D',7:'C',8:'A',9:'D',10:'A',11:'A',12:'B',13:'C'};
-  const chapters={2:'00 / 个人简介',24:'00 / NeDO',3:'01 / 应用与价值',21:'01 / 行业案例',4:'02 / 论文实验',5:'02 / 服装仿真',17:'02 / 材料变化',18:'02 / 材料变化',19:'02 / 现场交互',8:'02 / 现场交互',16:'02 / 从训练到测试',20:'02 / 方法与生态',25:'02 / 团队实测',6:'02 / 数字内容',7:'02 / 机器人',9:'02 / 跨任务适配',10:'03 / 工业研发',11:'03 / 航天工程',12:'03 / 生物医学',13:'03 / 人形机器人',26:'04 / 前沿研究',27:'04 / 现场讨论',14:'04 / 科研资助与产业合作',22:'附录 A / 社区案例',23:'附录 B / 拓展研究',15:'附录 C / 参考资料'};
+  const chapters={28:'03 / 应用总结',29:'结束语',2:'00 / 个人简介',24:'00 / NeDO',3:'01 / 应用与价值',21:'01 / 行业案例',4:'02 / 论文实验',5:'02 / 服装仿真',17:'02 / 材料变化',18:'02 / 材料变化',19:'02 / 现场交互',8:'02 / 现场交互',16:'02 / 从训练到测试',20:'02 / 方法与生态',25:'02 / 团队实测',6:'02 / 数字内容',7:'02 / 机器人',9:'02 / 跨任务适配',10:'03 / 工业研发',11:'03 / 航天工程',12:'03 / 生物医学',13:'03 / 人形机器人',26:'04 / 前沿研究',27:'04 / 现场讨论',14:'04 / 科研资助与产业合作',22:'附录 A / 社区案例',23:'附录 B / 拓展研究',15:'附录 C / 参考资料'};
   
   
   
@@ -15,7 +15,7 @@
   
   
   
-  const states = {robotDemo:"团队实验与社区演示",external:'行业案例',researchcase:'外部案例 · NeDO 方向待验证',outlook:'已启动研究与应用展望',target:'规模参照与研究目标',discussion:'讨论提纲',fashion:'行业案例与社区演示',bench:'团队实测 · Trial A',team:'团队公开演示',community:'第三方公开实践',extension:'作者公开研究演示',concept:'应用推演 · 待共同研究',summary:'NeDO · 研究与产业交流'};
+  const states = {synthesis:"行业案例与研究展望",robotDemo:"团队实验与社区演示",external:'行业案例',researchcase:'外部案例 · NeDO 方向待验证',outlook:'已启动研究与应用展望',target:'规模参照与研究目标',discussion:'讨论提纲',fashion:'行业案例与社区演示',bench:'团队实测 · Trial A',team:'团队公开演示',community:'第三方公开实践',extension:'作者公开研究演示',concept:'应用推演 · 待共同研究',summary:'NeDO · 研究与产业交流'};
   // Palette keys are independent of the A–D labels shown on P04.
   const domainByTone={D:"A",A:"B",B:"C",C:"D"};
   const s = (i) => data[i-1];
@@ -204,7 +204,28 @@
   bodies[27]=`<div class="topic-layout"><div class="topics">${prompts.map(([tag,q],k)=>`<button type="button" aria-pressed="false" data-topic="${k}"><i></i><b>${tag}</b><span>${q}</span></button>`).join('')}</div><div class="talk-prompt"><div class="eyebrow">请举一个例子</div><h3>最想把哪一步<br>从多久缩到多久？</h3><p>精度至少要达到多少？<br>如果能做到，会改变哪个决定？</p></div></div>`;
   $('stage').addEventListener('click', e=>{const b=e.target.closest('[data-topic]');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));});
 
-  $('stage').innerHTML=data.map((item,page)=>{const id=item.id;return `<section class="slide ${id===1?'cover':id===20?'significance-slide':id===25?'bench-slide':id===2?'profile-slide':id===24?'intro-slide':''}" id="slide-${id}" data-slide="${id}" data-tone="${tones[id]||'A'}" aria-label="第 ${page+1} 页：${esc(item.title)}">${id===1?bodies[id]:`<div class="kicker">${esc(chapters[id])}</div>${tx(`${id}-title${id===10?'-industry':id===2?'-v12':id===12?'-v3':id===5?'-v7':[6,7,8,21].includes(id)?'-v11':''}`,esc(item.title),'h2')}${tx(`${id}-subtitle${id===10?'-industry':id===2?'-v12':id===12?'-v3':id===5?'-v7':[6,7,8,21].includes(id)?'-v11':''}`,esc(item.subtitle),'p','subtitle')}<div class="content">${bodies[id]}</div><footer class="slide-footer"><button class="source-open" data-notes="${id}">${id===2?'Scholar 数据 + 项目材料':id===16?'团队论文实验':id===8?'团队拓展 + 第三方演示':states[item.evidence]} · 备注与来源</button><span class="domain-stamp">${tones[id]?'<i></i>'+domains[tones[id]]:id===2?'Junjie Cao':'Neural Deformable Optimizer'}</span></footer>`}</section>`}).join('');
+  const cues22=[['怎样才算叠得好？','衣袖收进来、左右对齐，衣服能整齐地放进抽屉。应用决定什么结果值得追求。'],['下一步抓哪里？','世界模型估计不同抓法的后果，控制策略据此选动作。也可以把候选动作交给仿真复核。'],['要搭建怎样的场景？','把机械臂、桌面、衣物和材料属性放进同一个场景，输入动作，调用求解器。'],['提起这一角，整件衣服怎么动？','给定抓取动作和材料特性，NeDO 迭代计算布料的变形，配合接触处理防止布料互相穿透。'],['计算在哪里完成？','训练可以集中在服务器上。若想在机器人本机预演，还要验证算力、内存和响应时间是否够用。']];
+  bodies[28]=detailTabs(['仿真的三种用途','NeDO 的位置'])+`<div class="s22" data-detail="0"><article>
+<figure><h2><span>01</span>帮工程师选设计</h2><img src="assets/aircraft.jpg" alt="NASA 飞机表面压力对比，左侧原始外形，右侧优化后"><p>机翼怎样改，阻力更小？NASA 用数百次仿真比较方案，整机阻力<b>最高降低 4%</b>。</p><a target=_blank href="https://www.nas.nasa.gov/SC24/research/project03.php">NASA Ames · 整机气动优化 ↗</a></figure>
+<figure><h2><span>02</span>为 AI 生成训练数据</h2><video preload="metadata" src="assets/dex-assembly.mp4" aria-label="双手机器人装配仿真" muted loop playsinline></video><p>零件换了位置，还能装好吗？研究团队从 <b>60 条人工示范</b>出发，为 9 项任务生成<b>超过 2 万条示范</b>。</p><a target=_blank href="https://dexmimicgen.github.io/">DexMimicGen · 双手操作研究 ↗</a></figure>
+<figure><h2><span>03</span>帮机器人预演动作</h2><video preload="metadata" src="assets/franka-short.mp4" aria-label="NeDO 机械臂叠衣仿真" muted loop playsinline></video><p>换个抓点，衣服会叠得更齐吗？未来能否让机器人<b>先模拟几种抓法</b>，再选择下一步动作？</p><a target=_blank href="https://ankachan.github.io/Projects/NeDO/">NeDO · 叠衣仿真，动作选择为设想 ↗</a></figure>
+</article>
+<div class="bigline"><span>从工程师选方案到机器人选动作，物理计算要<b>算得准、算得快、用得起</b>。</span></div></div>
+  <div class="s22" data-detail="1" hidden><div class=grid><div class=layers>
+<button class=role22><i>01</i><b>应用</b>家庭服务、智能制造、工业设计</button>
+<button class=role22><i>02</i><b>智能决策</b>世界模型、控制策略</button>
+<button class=role22><i>03</i><b>仿真平台</b>Newton、MuJoCo 等</button>
+<button class="role22 core"><i>04</i><b>物理求解</b><strong>NeDO　/　传统数值求解器</strong></button>
+<button class=role22><i>05</i><b>计算硬件</b>CPU、GPU、边缘计算设备</button>
+</div><div class=example><video preload="metadata" src="assets/franka-short.mp4" muted loop playsinline aria-label="机械臂抓取衣物的仿真实验"></video><h3 id=q22></h3><p id=a22></p></div></div>
+<div class="bigline"><span><b>NeDO 的定位</b>　为不同仿真平台和行业软件提供可复用的物理求解能力。</span></div></div>`;
+  bodies[29]=`<div class="final29">
+  <div class="endmark">NeDO <span> /　Physical AI</span></div>
+  <div class="endtext"><p>过去，物理仿真帮助人类设计产品。</p>
+  <h2>未来，物理仿真还将帮助 AI 学习物理世界，<br>并参与智能设备的决策与行动。</h2>
+  <p><b>NeDO</b> 希望为这一变化提供更高效、更通用、更容易部署的物理求解能力。</p></div>
+  <div class="endlinks"><span>曹俊杰　·　大连理工大学</span><a href="mailto:jjcao@dlut.edu.cn">jjcao@dlut.edu.cn</a><a href="https://jjcao.github.io/" target="_blank" rel="noopener">个人主页 ↗</a></div></div>`;
+  $('stage').innerHTML=data.map((item,page)=>{const id=item.id;return `<section class="slide ${id===1?'cover':id===20?'significance-slide':id===25?'bench-slide':id===2?'profile-slide':id===24?'intro-slide':''}" id="slide-${id}" data-slide="${id}" data-tone="${tones[id]||'A'}" aria-label="第 ${page+1} 页：${esc(item.title)}">${(id===1||id===29)?bodies[id]:`<div class="kicker">${esc(chapters[id])}</div>${tx(`${id}-title${id===10?'-industry':id===2?'-v12':id===12?'-v3':id===5?'-v7':[6,7,8,21].includes(id)?'-v11':''}`,esc(item.title),'h2')}${tx(`${id}-subtitle${id===10?'-industry':id===2?'-v12':id===12?'-v3':id===5?'-v7':[6,7,8,21].includes(id)?'-v11':''}`,esc(item.subtitle),'p','subtitle')}<div class="content">${bodies[id]}</div><footer class="slide-footer"><button class="source-open" data-notes="${id}">${id===2?'Scholar 数据 + 项目材料':id===16?'团队论文实验':id===8?'团队拓展 + 第三方演示':states[item.evidence]} · 备注与来源</button><span class="domain-stamp">${tones[id]?'<i></i>'+domains[tones[id]]:id===2?'Junjie Cao':'Neural Deformable Optimizer'}</span></footer>`}</section>`}).join('');
   document.querySelectorAll('[data-trial]').forEach(btn=>btn.onclick=()=>{
     document.querySelectorAll('[data-trial]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
     document.querySelectorAll('.trial').forEach((el,i)=>{el.hidden=i!==Number(btn.dataset.trial);const v=el.querySelector('video');if(el.hidden)v.pause();else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});});
@@ -224,10 +245,23 @@
     base.dataset.fhead=0;
     fashionHeads.forEach((texts,k)=>{const x=base.cloneNode(false);x.hidden=true;x.dataset.fhead=k+1;x.dataset.edit+='-tab-'+(k+1);x.textContent=texts[i];base.after(x)})
   }
+  const rows22=[...document.querySelectorAll('.role22')];
+  function pick22(i){
+    rows22.forEach((r,j)=>r.setAttribute('aria-pressed',String(i===j)));
+    $('q22').textContent=cues22[i][0];$('a22').textContent=cues22[i][1];
+  }
+  rows22.forEach((r,i)=>r.onclick=()=>pick22(i));
+  pick22(3);
+  document.querySelectorAll('.s22 video').forEach(v=>{
+    v.tabIndex=0;v.setAttribute('role','button');
+    v.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();
+    v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();v.click()}};
+  });
   const slides=[...document.querySelectorAll('.slide')];
 
   document.querySelector('#slide-12 [data-case="0"]').after(document.querySelector('#slide-12 [data-case="4"]'));
   const caseHeads={
+    28:[data.find(d=>d.id===28).visible.slice(2)],
    10:[industry.visible.slice(2)],
    12:[['模拟一毫升血液，要算多少个红细胞？','血管越窄，细胞越要变形才能挤过去。要看清它们怎样通过，就要逐个计算细胞的形状和位置。'],['CT 看得见形状，支架撑开后哪里会漏？','换一个尺寸，受力和缝隙都会变。若能更快算准支架与组织的接触，就有机会多比较几种植入方案。'],['加快细胞受力计算，整场仿真能快多少？','两个团队模拟的场景和算法不同。把每项用时拆开，才能看出加速哪个环节最有用。'],['8 微米的红细胞，怎样挤过不到 1 微米的缝？','脾脏会拦下难以变形的红细胞。要算准哪些能通过，就得让细胞膜充分弯折，又不能让它穿过缝壁或自身。']],
    13:[["训练近 15 分钟，物理仿真占了多久？", "世界模型负责快速推演大量可能性，物理仿真负责提供动力学依据、生成可信数据、验证结果，以及处理那些学习模型难以可靠预测的复杂物理过程。"], ["同一步侧移，为什么预演能过，仿真却摔了？", "看橙色和蓝色的两条腿。哪怕只在一瞬间穿过彼此，机器人也可能学会一个现实中做不到的动作。"], ["怎样让机器人少绊到自己？", "MimicNow 在训练时就鼓励两腿提前错开，让世界模型少遇到难以预测的碰撞。"], ["两腿可以提前错开，抓稳草莓却要靠接触", "MimicNow 的距离惩罚（Barrier）能减少绊脚。接触不可避免时，仅靠这项惩罚无法算出接触力、摩擦和形变。"]]
