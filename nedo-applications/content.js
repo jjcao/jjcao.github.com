@@ -531,17 +531,17 @@ window.DECK_DATA = {
     {
       "id": 7,
       "section": "机器人操作",
-      "title": "机械手抓起软包装，怎样减少滑落？",
-      "subtitle": "可以在仿真中换材料、换装填量、换抓取位置，再用真机比较滑落率。下面两例展示相关的接触与变形。",
+      "title": "机器人如何学会与柔软的世界交互？",
+      "subtitle": "抓起一件衣服、为患者盖好被子，这些看似简单的动作，都需要处理不断变化的形状、接触与摩擦。",
       "visible": [
-        "机械手抓起软包装，怎样减少滑落？",
-        "可以在仿真中换材料、换装填量、换抓取位置，再用真机比较滑落率。下面两例展示相关的接触与变形。"
+        "机器人如何学会与柔软的世界交互？",
+        "抓起一件衣服、为患者盖好被子，这些看似简单的动作，都需要处理不断变化的形状、接触与摩擦。"
       ],
-      "notes": "据量子位报道，凌迪在 SynReal 中改变包裹的材质、摆放和褶皱，再用真机试抓暴露的问题校准仿真。这里可以和物流企业联合测试，固定抓取策略，比较不同袋材和装填量下的滑落率。下方是独立的 NeDO 社区仿真，左侧来自 NDM Gym，右侧来自 Maziyar PANAHI。右侧计时由作者报告，未披露 GPU 型号和完整计时条件。两段演示均未验证真机任务成功率。",
+      "notes": "左侧是 NeDO 团队的 Franka 机械臂叠衣仿真，右侧是 Maziyar PANAHI 的护理场景仿真。作者报告单张 GPU 用 7 秒计算了 15 秒的被单运动，未披露 GPU 型号。两段视频展示的是物理仿真。能否据此降低机器人训练与验证成本，还要通过具体任务验证。",
       "sources": [
         {
-          "url": "https://frank-zy-dou.github.io/ndm-gym/nedo/",
-          "title": "NDM Gym：NeDO 与机械手布料／软体操作"
+          "title": "NeDO 团队 · Franka 机械臂折叠衣物",
+          "url": "https://ankachan.github.io/Projects/NeDO/"
         },
         {
           "url": "https://x.com/MaziyarPanahi/status/2129994598080737695",
@@ -550,13 +550,9 @@ window.DECK_DATA = {
         {
           "url": "https://zhoujingyu.com/nedo/",
           "title": "NeDO 官方主页：医院场景社区演示"
-        },
-        {
-          "title": "量子位 · 凌迪科技的刚柔耦合与物流分拣案例（2026.12.23）",
-          "url": "https://mp.weixin.qq.com/s/GjPtyYKNNz9-fSj-J4fFhQ"
         }
       ],
-      "evidence": "community"
+      "evidence": "robotDemo"
     },
     {
       "id": 9,
@@ -1032,3 +1028,4 @@ window.DECK_DATA = {
     }
   ]
 };
+
