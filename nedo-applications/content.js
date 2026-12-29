@@ -935,6 +935,25 @@ window.DECK_DATA = {
       "evidence": "summary"
     },
     {
+      "id": 29,
+      "section": "结束语",
+      "title": "物理仿真与 AI 的未来",
+      "subtitle": "过去，物理仿真帮助人类设计产品。",
+      "visible": [
+        "过去，物理仿真帮助人类设计产品。",
+        "未来，物理仿真还将帮助 AI 学习物理世界，并参与智能设备的决策与行动。",
+        "NeDO 希望为这一变化提供更高效、更通用、更容易部署的物理求解能力。"
+      ],
+      "notes": "欢迎校友支持基础研究，或带来真实的物理计算问题，与我们共同验证。",
+      "sources": [
+        {
+          "url": "https://jjcao.github.io/",
+          "title": "曹俊杰 · 个人主页"
+        }
+      ],
+      "evidence": "summary"
+    },
+    {
       "id": 22,
       "section": "附录 · 互动体验",
       "title": "面条仿真如何做成浏览器互动？",
@@ -1060,25 +1079,6 @@ window.DECK_DATA = {
         {
           "url": "https://x.com/koguGameDev/status/2132684501314859242",
           "title": "kogu：齿轮与机械交互演示"
-        }
-      ],
-      "evidence": "summary"
-    },
-    {
-      "id": 29,
-      "section": "结束语",
-      "title": "物理仿真与 AI 的未来",
-      "subtitle": "过去，物理仿真帮助人类设计产品。",
-      "visible": [
-        "过去，物理仿真帮助人类设计产品。",
-        "未来，物理仿真还将帮助 AI 学习物理世界，并参与智能设备的决策与行动。",
-        "NeDO 希望为这一变化提供更高效、更通用、更容易部署的物理求解能力。"
-      ],
-      "notes": "欢迎校友支持基础研究，或带来真实的物理计算问题，与我们共同验证。",
-      "sources": [
-        {
-          "url": "https://jjcao.github.io/",
-          "title": "曹俊杰 · 个人主页"
         }
       ],
       "evidence": "summary"
